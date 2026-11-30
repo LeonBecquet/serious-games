@@ -854,28 +854,24 @@ function scene7(){
     layer.append(s,tag);
   });
   function label(){
-    const w=el('div','q',`<div class="q-kicker">Repère 3 · étiquette · 4 pts</div><p class="q-text" id="lq">Le bac de salade part au buffet. <b>Touche sur l'étiquette le numéro de lot interne.</b></p>`);
-    const lab=el('div','label armed',`<div class="top">ÉTIQUETTE INTERNE · DONNÉES FICTIVES</div>`);
-    const fields=[['prep','Préparation','Salade de lentilles à la moutarde'],['fab','Fabrication','24/11 à 9 h 15'],['lot','Lot interne','SL-2411-A'],['cons','Conservation','Entre 0 et +3 °C avant service'],['dlc','À utiliser avant','24/11 à 14 h'],['all','Allergène identifié','Moutarde']];
-    fields.forEach(f=>{ const b=el('button','lf',`<span>${f[1]}</span><b>${f[2]}</b>`); b.dataset.k=f[0]; lab.appendChild(b); });
-    const fb=el('div','fb'); w.append(lab,fb); qzone.appendChild(w);
-    let phase=0;
-    lab.querySelectorAll('.lf').forEach(b=>b.onclick=()=>{
-      if(phase>1) return;
-      const target=phase===0?'lot':'all'; const ok=b.dataset.k===target;
-      lab.querySelector(`[data-k="${target}"]`).classList.add('ok'); if(!ok) b.classList.add('ko');
-      hit(ok); if(ok) award(7,2);
-      if(phase===0){
-        feedback(fb, ok?'good':'bad', (ok?'<b>Exact.</b> ':'<b>Non.</b> ')+"Le <b>lot interne SL-2411-A</b> renvoie à la fiche de fabrication : on peut retrouver l'origine des ingrédients.");
-        phase=1;
-        setTimeout(()=>{ lab.querySelectorAll('.lf').forEach(x=>x.classList.remove('ok','ko')); w.querySelector('#lq').innerHTML="Maintenant, <b>touche l'information que les convives doivent pouvoir lire par écrit</b> au point de service."; },1400);
-      } else {
-        phase=2; lab.classList.remove('armed');
-        feedback(fb, ok?'good':'bad', (ok?'<b>Exact.</b> ':'<b>Non.</b> ')+"L'<b>allergène (moutarde)</b> doit être accessible <b>par écrit</b> au point de service, et transmis au service depuis le passe.");
-        finish();
-      }
-    });
+    const w=el('div','q',`<div class="q-kicker">Repère 3 · étiquette · 4 pts</div><p class="q-text">Voici l'étiquette du bac de salade. <b>Lis-la, puis réponds aux 2 questions.</b></p>`);
+    const lab=el('div','label',`<div class="top">🏷️ ÉTIQUETTE DU BAC</div>`);
+    [['prep','Plat','Salade de lentilles à la moutarde'],['fab','Fabriqué le','24/11 à 9 h 15'],['lot','N° de lot','SL-2411-A'],['cons','Conserver','Entre 0 et +3 °C'],['dlc','À utiliser avant','24/11 à 14 h'],['all','Allergène','Moutarde']]
+      .forEach(f=>{ const r=el('div','lf',`<span>${f[1]}</span><b>${f[2]}</b>`); r.dataset.k=f[0]; lab.appendChild(r); });
+    w.appendChild(lab); qzone.appendChild(w);
+    const mark=k=>{ lab.querySelectorAll('.lf').forEach(x=>x.classList.remove('ok')); lab.querySelector(`[data-k="${k}"]`).classList.add('ok'); };
+    mcq(w,{kicker:'Question 1 · 2 pts', q:"Quel est le <b>numéro de lot</b> de ce bac ?",
+      opts:[{t:'SL-2411-A',ok:true},{t:'24/11 à 9 h 15'},{t:'24/11 à 14 h'}],
+      expl:"Le n° de lot <b>SL-2411-A</b> permet de retrouver la fiche de fabrication et l'origine des ingrédients.", pts:2, n:7,
+      onDone:()=>{ mark('lot');
+        mcq(w,{kicker:'Question 2 · 2 pts', q:"Quel <b>allergène</b> faut-il afficher pour les convives ?",
+          opts:[{t:'Moutarde',ok:true},{t:'Lentilles'},{t:'Aucun allergène'}],
+          expl:"La <b>moutarde</b> est un allergène : l'information doit être <b>écrite</b> au point de service pour les convives.", pts:2, n:7,
+          onDone:()=>{ mark('all'); finish(); }});
+        setTimeout(()=>w.lastChild.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+      }});
   }
+
 }
 
 /* =========================================================
