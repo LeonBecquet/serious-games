@@ -339,6 +339,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     <span class="rail-label" id="rail-label">Briefing</span>
     <div class="streak" id="streak">🔥 x2</div>
     <div class="score" id="score">0<small>/100</small></div>
+    <button class="icon-btn" id="snd" title="Couper / remettre le son">🔊 <span class="txt">Son</span></button>
     <button class="icon-btn" id="fs" title="Plein écran">⛶ <span class="txt">Plein écran</span></button>
   </header>
 
@@ -399,6 +400,58 @@ const REVOIR = {
   9:"Ustensiles propres, un par préparation, bacs froids au froid, plats chauds au bain-marie, rien sur le pare-haleine.",
   10:"Petits bacs, réassort par le côté service, remplacer le bac sans mélanger deux lots, compter les restes."
 };
+/* =========================================================
+   SON : petits bruitages doux + voix off (fichiers vo/*.mp3)
+   ========================================================= */
+const AUDIO = (()=>{
+  let on = true; try{ on = localStorage.getItem('sg-sound')!=='off'; }catch(e){}
+  let ctx=null, voice=null;
+  const ac=()=>{ if(!ctx){ const C=window.AudioContext||window.webkitAudioContext; if(C) ctx=new C(); } if(ctx&&ctx.state==='suspended') ctx.resume(); return ctx; };
+  // note douce type marimba : sinus + harmonique, attaque courte, décroissance naturelle
+  function note(freq, t0, dur, vol, type){
+    const c=ac(); if(!c) return;
+    const o=c.createOscillator(), o2=c.createOscillator(), g=c.createGain(), f=c.createBiquadFilter();
+    o.type=type||'sine'; o.frequency.value=freq; o2.type='sine'; o2.frequency.value=freq*2.01;
+    const g2=c.createGain(); g2.gain.value=.18;
+    f.type='lowpass'; f.frequency.value=2600;
+    const t=c.currentTime+t0;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.012); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); o2.connect(g2); g2.connect(g); g.connect(f); f.connect(c.destination);
+    o.start(t); o2.start(t); o.stop(t+dur+.05); o2.stop(t+dur+.05);
+  }
+  function thud(vol){
+    const c=ac(); if(!c) return;
+    const len=c.sampleRate*.09, b=c.createBuffer(1,len,c.sampleRate), d=b.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+    const s=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain();
+    s.buffer=b; f.type='lowpass'; f.frequency.value=420; g.gain.value=vol;
+    s.connect(f); f.connect(g); g.connect(c.destination); s.start();
+  }
+  const sfx={
+    click:()=>note(1400,0,.045,.025),
+    ok:()=>{ note(784,0,.35,.07); note(1175,.08,.45,.06); },
+    ko:()=>{ note(233,0,.28,.07,'triangle'); note(196,.09,.32,.06,'triangle'); },
+    stamp:()=>thud(.35),
+    perfect:()=>{ note(659,0,.4,.05); note(784,.09,.4,.05); note(1047,.18,.6,.05); },
+    end:()=>{ note(523,0,.9,.045); note(659,.05,.9,.04); note(784,.1,1.1,.04); }
+  };
+  function play(k){ if(on && sfx[k]) try{ sfx[k](); }catch(e){} }
+  function vo(key){
+    if(voice){ voice.pause(); voice=null; }
+    if(!on) return;
+    const a=new Audio('vo/'+key+'.mp3'); a.volume=.95; voice=a;
+    a.play().catch(()=>{}); // fichier absent ou lecture bloquée : on continue sans voix
+  }
+  function toggle(){
+    on=!on; try{ localStorage.setItem('sg-sound', on?'on':'off'); }catch(e){}
+    if(!on && voice){ voice.pause(); voice=null; }
+    if(on) ac();
+    return on;
+  }
+  return { play, vo, toggle, isOn:()=>on, unlock:ac };
+})();
+document.addEventListener('click',e=>{ if(e.target.closest('button')) AUDIO.play('click'); },true);
+
 const state = { score:0, results:{}, start:Date.now(), step:0 };
 const $ = s => document.querySelector(s);
 const el = (tag, cls, html) => { const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; };
@@ -430,6 +483,7 @@ function award(n, pts){
 
 let streak=0;
 function hit(ok){
+  AUDIO.play(ok?'ok':'ko');
   const s=$('#streak');
   if(ok){ streak++; if(streak>=2){ s.textContent='🔥 série x'+streak; s.classList.add('on'); s.classList.remove('bump'); void s.offsetWidth; s.classList.add('bump'); } }
   else { streak=0; s.classList.remove('on'); }
@@ -443,12 +497,13 @@ function finishStep(n){
   const p=r.earned/r.max, lvl=p>=1?3:p>=.6?2:1;
   const st=el('div','stamp s'+lvl,`${lvl===3?'PARFAIT':lvl===2?'VALIDÉ':'À REVOIR'}<span class="stars">${'★'.repeat(lvl)}${'☆'.repeat(3-lvl)}</span>`);
   $('#paper').appendChild(st);
-  if(lvl===3) confetti();
+  setTimeout(()=>AUDIO.play('stamp'),250);
+  if(lvl===3){ confetti(); setTimeout(()=>AUDIO.play('perfect'),450); }
 }
 
 /* ---------- mise en page d'une étape ---------- */
 function openStep(n, {img, caption, title, brief}){
-  const s=STEPS[n-1]; state.step=n;
+  const s=STEPS[n-1]; state.step=n; AUDIO.vo('s'+n);
   state.results[n]={label:s.label, earned:0, max:s.max, done:false};
   $('#app').classList.remove('covered');
   setClock(s.t); buildRail();
@@ -507,6 +562,7 @@ function fit(){
 }
 window.addEventListener('resize',fit);
 
+const sndBtn=$('#snd'); const sndUpd=()=>{ sndBtn.innerHTML=(AUDIO.isOn()?'🔊':'🔇')+' <span class="txt">Son</span>'; }; sndUpd(); sndBtn.onclick=()=>{ AUDIO.toggle(); sndUpd(); };
 /* plein écran (avec repli si l'iframe l'interdit) */
 $('#fs').onclick=()=>{
   const d=document;
@@ -1005,6 +1061,7 @@ function summary(){
   state.step=11; buildRail(); setClock('12:15'); $('#rail-label').textContent='Bilan';
   $('#app').classList.add('covered'); window.scrollTo(0,0);
   const score=Math.round(state.score), passed=score>=70;
+  AUDIO.play('end'); setTimeout(()=>AUDIO.vo(passed?'fin-ok':'fin-ko'),700);
   const sec=Math.max(1,Math.floor((Date.now()-state.start)/1000));
   const verdict= score>=90?'Service exemplaire':passed?'Service validé':'Service à consolider';
   const C=2*Math.PI*58, col=passed?'#34d399':'#ff6b6b';
