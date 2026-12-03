@@ -350,7 +350,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .spot.done + .spot-tag{background:#2e9d5a;color:#fff}
 .stage.act,.stage.hunt{box-shadow:0 0 0 4px #ffb347,0 20px 50px rgba(0,0,0,.45);animation:stageglow 1.6s infinite}
 @keyframes stageglow{50%{box-shadow:0 0 0 8px rgba(255,179,71,.45),0 20px 50px rgba(0,0,0,.45)}}
-.stage.act::after,.stage.hunt::after{content:"👆 Touche la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
+.stage.act::after,.stage.hunt::after{content:"👆 Touchez la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
 .hintz{position:absolute;border:4px dashed #ffb347;border-radius:14px;background:rgba(255,179,71,.18);animation:ring2 .8s infinite;pointer-events:none;z-index:3}
 .toast{font-size:16px;padding:12px 20px}
@@ -575,7 +575,7 @@ function openStep(n, {img, caption, title, brief}){
   $('#stage').classList.remove('hunt','act'); $('#stage').onclick=null;
   const layer=$('#layer'); layer.innerHTML = caption?`<div class="caption">${caption}</div>`:'';
   $('#info-title').innerHTML=title; $('#info-brief').innerHTML=brief; $('#info-badge').textContent=String(n).padStart(2,'0')+'/10';
-  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Ta mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
+  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Votre mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
   const f=$('#tk-foot'); f.innerHTML=''; f.classList.remove('on');
   document.querySelectorAll('.stamp').forEach(x=>x.remove());
   fit();
@@ -588,7 +588,7 @@ function next(label, fn, n){
   $('#stage').classList.remove('hunt','act');
   const b=el('button','btn hot go','👉 '+label+' →'); b.onclick=fn; f.appendChild(b); f.classList.add('on');
   setTimeout(()=>{ if(window.innerWidth<=900) f.scrollIntoView({behavior:'smooth',block:'center'}); },600);
-  setTimeout(()=>{ if(b.isConnected) toast('👉 Clique sur le bouton orange pour continuer'); },5000);
+  setTimeout(()=>{ if(b.isConnected) toast('👉 Cliquez sur le bouton orange pour continuer'); },5000);
 }
 
 function feedback(box, kind, html){ box.className='fb on '+kind; box.innerHTML=`<span class="fb-ic">${kind==='good'?'✅':kind==='bad'?'❌':'💡'}</span><div>${html}</div>`; }
@@ -659,7 +659,7 @@ function checklist(body,{acts,n,per,bonus,label,expl,onDone}){
 function spotsQuiz(layer, body, zones, n, onAll){
   let done=0;
   const qzone=el('div'); body.appendChild(qzone);
-  const help=el('div','fb on info','👆 Touche un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
+  const help=el('div','fb on info','👆 Touchez un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
   zones.forEach((z,i)=>{
     const s=el('button','spot',String(i+1)); s.style.left=z.x+'%'; s.style.top=z.y+'%'; s.setAttribute('aria-label',z.tag);
     const tag=el('div','spot-tag',z.tag); tag.style.left=z.x+'%'; tag.style.top=z.y+'%'; if(z.y>80) tag.style.marginTop='-50px';
@@ -769,7 +769,7 @@ function photoPick(layer, body, {zones, pts, n, help, expl, onDone}){
   st.onclick=e=>{
     const r=st.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100;
     const z=zones.find(z=>x>=z.r[0]&&x<=z.r[2]&&y>=z.r[1]&&y<=z.r[3]);
-    if(!z){ const m=el('div','miss','✕'); m.style.left=x+'%'; m.style.top=y+'%'; layer.appendChild(m); setTimeout(()=>m.remove(),900); toast('Touche un des objets indiqués'); return; }
+    if(!z){ const m=el('div','miss','✕'); m.style.left=x+'%'; m.style.top=y+'%'; layer.appendChild(m); setTimeout(()=>m.remove(),900); toast('Touchez un des objets indiqués'); return; }
     st.onclick=null; st.classList.remove('hunt'); h.remove();
     hit(z.ok); if(z.ok) award(n,pts);
     zones.forEach(q=>{ if(!q.label) return; const [x1,y1,x2,y2]=q.r; const d=el('div','found'+(q.ok?'':' missed'),`<span>${q.ok?'✓ ':''}${q.label}</span>`); Object.assign(d.style,{left:x1+'%',top:y1+'%',width:(x2-x1)+'%',height:(y2-y1)+'%'}); layer.appendChild(d); });
@@ -810,7 +810,7 @@ function pairGame(body,{left,right,n,per,expl,onEnd}){
       const b=el('button','dish'+(pick===m.k?' pick':''),`<span class="ico">${m.ico||'📄'}</span><span><b>${m.t}</b></span><span class="as">${assign[m.k]?'✓ choisi':'—'}</span>`);
       b.dataset.k=m.k; b.onclick=()=>{ if(val._done) return; pick=m.k; draw(); }; list.appendChild(b);
     });
-    hint.innerHTML = pick? '👉 <b>'+left.find(m=>m.k===pick).t+'</b> : touche sa bonne définition ci-dessous' : 'Toutes les paires sont faites : valide (ou touche une carte pour changer).';
+    hint.innerHTML = pick? '👉 <b>'+left.find(m=>m.k===pick).t+'</b> : touchez sa bonne définition ci-dessous' : 'Toutes les paires sont faites : validez (ou touchez une carte pour changer).';
     pBox.querySelectorAll('.opt').forEach(b=>{ const used=Object.entries(assign).find(([m,p])=>p===b.dataset.k); b.classList.toggle('sel',!!used); b.querySelector('.k').textContent= used? (left.find(x=>x.k===used[0]).ico||'✓') : '·'; b.disabled=val._done; });
     val.disabled=Object.keys(assign).length<left.length||val._done;
   }
@@ -856,10 +856,10 @@ function intro(){
       <div>
         <div class="kicker"><span>CAP CSHCR</span><span>SERIOUS GAME</span><span>≈ 15 MIN</span></div>
         <h1>15 h.<br>Un <em>diabolo menthe</em>,<br>ça coûte combien ?</h1>
-        <p class="lead">Le responsable du bar veut ajouter le diabolo menthe à la carte. Ta mission : calculer ce qu'il coûte en ingrédients, puis proposer un prix de vente. Garde une calculatrice à côté de toi.</p>
+        <p class="lead">Le responsable du bar veut ajouter le diabolo menthe à la carte. Votre mission : calculer ce qu'il coûte en ingrédients, puis proposer un prix de vente. Gardez une calculatrice à côté de vous.</p>
         <div class="rules">
           <div><i>🧮</i><span><b>10 calculs</b> à réussir : chacun rapporte des points.</span></div>
-          <div><i>🎯</i><span>Une seule tentative par question. Calcule avant de répondre.</span></div>
+          <div><i>🎯</i><span>Une seule tentative par question. Calculez avant de répondre.</span></div>
           <div><i>✅</i><span>Mission réussie à partir de <b>70 / 100</b>.</span></div>
         </div>
         <button class="btn hot" id="go">Sortir la calculatrice →</button>
@@ -877,7 +877,7 @@ const slip=(layer,t,h)=>layer.appendChild(el('div','slip keep',`<div class="t">$
 /* 1 (10) */
 function scene1(){
   const {body}=openStep(1,{img:'mission', caption:'Au bar · 15 h',
-    title:'Pourquoi calculer ?', brief:"Avant de calculer, on comprend pourquoi. <b>Réponds aux 2 questions.</b>"});
+    title:'Pourquoi calculer ?', brief:"Avant de calculer, on comprend pourquoi. <b>Répondez aux 2 questions.</b>"});
   mcq(body,{kicker:'Question 1 · 6 pts', q:"Pourquoi faut-il connaître le coût d'<b>une</b> portion ?",
     opts:[{t:"On achète au carton ou à la bouteille, mais on vend au verre",ok:true},{t:"Pour savoir combien de bouteilles commander"},{t:"Pour connaître le salaire du barman"}],
     expl:"Les produits sont achetés au carton, à la bouteille ou au kilo, mais vendus <b>au verre</b>. Pour fixer un <b>prix juste</b>, il faut le coût d'une portion.",
@@ -892,7 +892,7 @@ function scene2(){
   const {layer, body}=openStep(2,{img:'carton', caption:'Réserve · carton de canettes',
     title:"Le prix d'une canette", brief:"Un carton de <b>24 canettes</b> coûte <b>13,20 €</b>. Combien coûte une canette ?"});
   slip(layer,'TARIF FOURNISSEUR','Carton de <b>24 canettes</b><br>Prix du carton : <b>13,20 €</b>');
-  mcq(body,{kicker:'La formule · 4 pts', q:"Quel calcul fais-tu ?",
+  mcq(body,{kicker:'La formule · 4 pts', q:"Quel calcul faites-vous ?",
     opts:[{t:'Prix du carton ÷ nombre de canettes',ok:true},{t:'Nombre de canettes ÷ prix du carton'},{t:'Prix du carton × nombre de canettes'}],
     expl:"<b>Coût unitaire = prix du carton ÷ nombre d'unités.</b>",
     pts:4,n:2,onDone:()=>chain(body,w=>mcq(w,{kicker:'Le résultat · 6 pts', q:"13,20 € ÷ 24 = ?",
@@ -931,7 +931,7 @@ function scene4(){
 /* 5 (10) */
 function scene5(){
   const {layer, body}=openStep(5,{img:'matiere', caption:'La fiche technique du diabolo',
-    title:'Le coût matière du diabolo', brief:"<b>Coche ce qui entre dans le coût matière</b> du diabolo menthe, puis valide."});
+    title:'Le coût matière du diabolo', brief:"<b>Cochez ce qui entre dans le coût matière</b> du diabolo menthe, puis validez."});
   slip(layer,'FICHE TECHNIQUE · DIABOLO MENTHE','Sirop de menthe 2 cl : <b>0,12 €</b><br>Limonade 25 cl : <b>0,20 €</b><br>Coût matière : <b>?</b>');
   checklist(body,{n:5, per:2, bonus:2, label:'Valider',
     acts:[
@@ -952,7 +952,7 @@ function scene6(){
   const {layer, body}=openStep(6,{img:'prix', caption:'La carte des boissons',
     title:'Quel prix sur la carte ?', brief:"Le restaurant applique un <b>coefficient de 8</b> au coût matière. Prix de vente TTC = coût matière × coefficient, puis on arrondit."});
   slip(layer,'CALCUL DU PRIX','Coût matière : <b>0,32 €</b><br>Coefficient : <b>× 8</b><br>TVA : <b>10 %</b>');
-  mcq(body,{kicker:'Le prix TTC · 6 pts', q:"0,32 × 8 = 2,56 €. Quel prix <b>arrondi</b> écris-tu sur la carte ?",
+  mcq(body,{kicker:'Le prix TTC · 6 pts', q:"0,32 × 8 = 2,56 €. Quel prix <b>arrondi</b> écrivez-vous sur la carte ?",
     opts:[{t:'2,60 €',ok:true},{t:'2,56 €'},{t:'3,20 €'}],
     expl:"<b>0,32 × 8 = 2,56 €</b>, arrondi à <b>2,60 € TTC</b> sur la carte.",
     pts:6,n:6,onDone:()=>chain(body,w=>mcq(w,{kicker:'Le prix HT · 4 pts', q:"Quel est le prix <b>hors taxes</b> ? (2,60 € ÷ 1,10)",
@@ -976,7 +976,7 @@ function scene7(){
 /* 8 (8) */
 function scene8(){
   const {layer, body}=openStep(8,{img:'the', caption:'Un thé citron',
-    title:'À toi : le thé citron', brief:"Calcule le coût matière du thé citron, puis son prix avec un <b>coefficient de 12</b>."});
+    title:'À vous : le thé citron', brief:"Calculez le coût matière du thé citron, puis son prix avec un <b>coefficient de 12</b>."});
   slip(layer,'THÉ CITRON','Sachet de thé : <b>0,08 €</b><br>Rondelle de citron : <b>0,05 €</b><br>Sucre : <b>0,02 €</b>');
   mcq(body,{kicker:'Le coût matière · 4 pts', q:"0,08 € + 0,05 € + 0,02 € = ?",
     opts:[{t:'0,15 €',ok:true},{t:'0,13 €'},{t:'0,10 €'}],
@@ -1012,7 +1012,7 @@ function scene10(){
     pts:4,n:10,onDone:()=>chain(body,w=>mcq(w,{kicker:'Le ratio · 4 pts', q:"Ratio = 0,50 ÷ 3,00 × 100 = ?",
       opts:[{t:'16,7 %',ok:true},{t:'15,2 %'},{t:'6 %'}],
       expl:"<b>0,50 ÷ 3,00 × 100 = 16,7 %</b> : 16,7 % du prix HT paie les ingrédients.",
-      pts:4,n:10,onDone:()=>chain(body,w2=>{ w2.appendChild(el('div','q',`<div class="q-kicker">Pour finir · 4 pts</div><p class="q-text">Vrai ou faux ? Glisse les 2 cartes.</p>`));
+      pts:4,n:10,onDone:()=>chain(body,w2=>{ w2.appendChild(el('div','q',`<div class="q-kicker">Pour finir · 4 pts</div><p class="q-text">Vrai ou faux ? Glissez les 2 cartes.</p>`));
         swipeDeck(w2,[
           {t:'Plus le ratio coût matière est bas, plus la marge est élevée.',v:true,e:"Un ratio bas veut dire qu'une petite part du prix paie les ingrédients : la <b>marge est plus élevée</b>."},
           {t:'Verser un peu plus de sirop ne change rien au coût.',v:false,e:"Chaque cl en trop coûte. <b>Respecter les doses, c'est protéger la marge.</b>"}
@@ -1062,7 +1062,7 @@ function summary(){
   $('#again').onclick=restart;
   $('#end').onclick=()=>{
     try{ window.parent.postMessage({type:'serious-game-complete',game:GAME.id,score,passed},'*'); }catch(e){}
-    toast(passed?'Bravo ! Tu peux passer à la suite du module.':'Relis les points à revoir, puis retente ta chance.');
+    toast(passed?'Bravo ! Vous pouvez passer à la suite du module.':'Relisez les points à revoir, puis retentez votre chance.');
   };
 }
 

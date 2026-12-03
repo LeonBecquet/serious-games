@@ -350,7 +350,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .spot.done + .spot-tag{background:#2e9d5a;color:#fff}
 .stage.act,.stage.hunt{box-shadow:0 0 0 4px #ffb347,0 20px 50px rgba(0,0,0,.45);animation:stageglow 1.6s infinite}
 @keyframes stageglow{50%{box-shadow:0 0 0 8px rgba(255,179,71,.45),0 20px 50px rgba(0,0,0,.45)}}
-.stage.act::after,.stage.hunt::after{content:"👆 Touche la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
+.stage.act::after,.stage.hunt::after{content:"👆 Touchez la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
 .hintz{position:absolute;border:4px dashed #ffb347;border-radius:14px;background:rgba(255,179,71,.18);animation:ring2 .8s infinite;pointer-events:none;z-index:3}
 .toast{font-size:16px;padding:12px 20px}
@@ -564,7 +564,7 @@ function openStep(n, {img, caption, title, brief}){
   $('#stage').classList.remove('hunt','act'); $('#stage').onclick=null;
   const layer=$('#layer'); layer.innerHTML = caption?`<div class="caption">${caption}</div>`:'';
   $('#info-title').innerHTML=title; $('#info-brief').innerHTML=brief; $('#info-badge').textContent=String(n).padStart(2,'0')+'/10';
-  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Ta mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
+  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Votre mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
   const f=$('#tk-foot'); f.innerHTML=''; f.classList.remove('on');
   document.querySelectorAll('.stamp').forEach(x=>x.remove());
   fit();
@@ -577,7 +577,7 @@ function next(label, fn, n){
   $('#stage').classList.remove('hunt','act');
   const b=el('button','btn hot go','👉 '+label+' →'); b.onclick=fn; f.appendChild(b); f.classList.add('on');
   setTimeout(()=>{ if(window.innerWidth<=900) f.scrollIntoView({behavior:'smooth',block:'center'}); },600);
-  setTimeout(()=>{ if(b.isConnected) toast('👉 Clique sur le bouton orange pour continuer'); },5000);
+  setTimeout(()=>{ if(b.isConnected) toast('👉 Cliquez sur le bouton orange pour continuer'); },5000);
 }
 
 function feedback(box, kind, html){ box.className='fb on '+kind; box.innerHTML=`<span class="fb-ic">${kind==='good'?'✅':kind==='bad'?'❌':'💡'}</span><div>${html}</div>`; }
@@ -648,7 +648,7 @@ function checklist(body,{acts,n,per,bonus,label,expl,onDone}){
 function spotsQuiz(layer, body, zones, n, onAll){
   let done=0;
   const qzone=el('div'); body.appendChild(qzone);
-  const help=el('div','fb on info','👆 Touche un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
+  const help=el('div','fb on info','👆 Touchez un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
   zones.forEach((z,i)=>{
     const s=el('button','spot',String(i+1)); s.style.left=z.x+'%'; s.style.top=z.y+'%'; s.setAttribute('aria-label',z.tag);
     const tag=el('div','spot-tag',z.tag); tag.style.left=z.x+'%'; tag.style.top=z.y+'%'; if(z.y>80) tag.style.marginTop='-50px';
@@ -758,7 +758,7 @@ function photoPick(layer, body, {zones, pts, n, help, expl, onDone}){
   st.onclick=e=>{
     const r=st.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100;
     const z=zones.find(z=>x>=z.r[0]&&x<=z.r[2]&&y>=z.r[1]&&y<=z.r[3]);
-    if(!z){ const m=el('div','miss','✕'); m.style.left=x+'%'; m.style.top=y+'%'; layer.appendChild(m); setTimeout(()=>m.remove(),900); toast('Touche un des objets indiqués'); return; }
+    if(!z){ const m=el('div','miss','✕'); m.style.left=x+'%'; m.style.top=y+'%'; layer.appendChild(m); setTimeout(()=>m.remove(),900); toast('Touchez un des objets indiqués'); return; }
     st.onclick=null; st.classList.remove('hunt'); h.remove();
     hit(z.ok); if(z.ok) award(n,pts);
     zones.forEach(q=>{ if(!q.label) return; const [x1,y1,x2,y2]=q.r; const d=el('div','found'+(q.ok?'':' missed'),`<span>${q.ok?'✓ ':''}${q.label}</span>`); Object.assign(d.style,{left:x1+'%',top:y1+'%',width:(x2-x1)+'%',height:(y2-y1)+'%'}); layer.appendChild(d); });
@@ -781,10 +781,10 @@ function intro(){
       <div>
         <div class="kicker"><span>CAP CSHCR</span><span>SERIOUS GAME</span><span>≈ 15 MIN</span></div>
         <h1>14 h 00.<br>Opération<br><em>zéro gaspi.</em></h1>
-        <p class="lead">Ce matin, 3 kg de tomates abîmées sont partis à la poubelle. Le chef te confie une mission : trouver pourquoi, et faire en sorte que ça n'arrive plus.</p>
+        <p class="lead">Ce matin, 3 kg de tomates abîmées sont partis à la poubelle. Le chef vous confie une mission : trouver pourquoi, et faire en sorte que ça n'arrive plus.</p>
         <div class="rules">
           <div><i>📋</i><span><b>10 missions</b> à réussir : chacune rapporte des points.</span></div>
-          <div><i>🎯</i><span>Une seule tentative par question. Lis bien avant de répondre.</span></div>
+          <div><i>🎯</i><span>Une seule tentative par question. Lisez bien avant de répondre.</span></div>
           <div><i>✅</i><span>Opération réussie à partir de <b>70 / 100</b>.</span></div>
         </div>
         <button class="btn hot" id="go">Lancer l'opération →</button>
@@ -801,8 +801,8 @@ function intro(){
 /* 1. LE CONSTAT (10) */
 function scene1(){
   const {layer, body}=openStep(1,{img:'tomates', caption:'Chambre froide · légumes',
-    title:'3 kg de tomates à la poubelle', brief:"Le commis range la nouvelle livraison de tomates. <b>Touche sur la photo la cagette qu'il faut utiliser en premier.</b>"});
-  photoPick(layer, body, {pts:6, n:1, help:'👆 Touche une cagette de tomates sur la photo.',
+    title:'3 kg de tomates à la poubelle', brief:"Le commis range la nouvelle livraison de tomates. <b>Touchez sur la photo la cagette qu'il faut utiliser en premier.</b>"});
+  photoPick(layer, body, {pts:6, n:1, help:'👆 Touchez une cagette de tomates sur la photo.',
     zones:[{r:[25,64,49,99],ok:true,label:'Ancienne cagette'},{r:[28,39,43,55],ok:true},{r:[66,46,99,86],ok:false,label:'Nouvelle livraison'}],
     expl:"Les <b>anciennes cagettes</b> doivent être utilisées en premier et placées <b>devant</b>. La nouvelle livraison va derrière.",
     onDone:()=>{ const w=el('div'); body.appendChild(w);
@@ -815,7 +815,7 @@ function scene1(){
 /* 2. POURQUOI AGIR (12) */
 function scene2(){
   const {layer, body}=openStep(2,{img:'bilan', caption:'Pourquoi lutter contre le gaspillage ?',
-    title:'Trois bonnes raisons', brief:"Chaque carte est une raison d'agir. <b>Range-la dans la bonne famille</b> : environnement, économie ou social. 2 points par carte."});
+    title:'Trois bonnes raisons', brief:"Chaque carte est une raison d'agir. <b>Rangez-la dans la bonne famille</b> : environnement, économie ou social. 2 points par carte."});
   sortGame(layer, body, {n:2, per:2,
     bins:{env:{t:'Environnement',i:'🌍'},eco:{t:'Économie',i:'💶'},soc:{t:'Social',i:'🤝'}},
     items:[
@@ -832,12 +832,12 @@ function scene2(){
 /* 3. ADAPTER LES ACHATS (10) */
 function scene3(){
   const {layer, body}=openStep(3,{img:'achats', caption:'Réserve · préparation de la commande',
-    title:'La bonne commande', brief:"Le chef prépare la commande de carottes de la semaine. <b>Aide-le à commander juste ce qu'il faut.</b>"});
+    title:'La bonne commande', brief:"Le chef prépare la commande de carottes de la semaine. <b>Aidez-le à commander juste ce qu'il faut.</b>"});
   layer.appendChild(el('div','slip keep',`<div class="t">COMMANDE DE LA SEMAINE · CAROTTES</div>Besoin (réservations + ventes) : <b>12 kg</b><br>Déjà en stock : <b>5 kg</b><br>À commander : <b>? kg</b>`));
   stepper(body,{kicker:'Le calcul · 6 pts', q:"Combien de kilos de carottes faut-il commander ?", start:10,min:0,max:20,step:1,unit:'kg',good:7,pts:6,n:3,
     expl:"Besoin <b>12 kg</b> − stock <b>5 kg</b> = <b>7 kg</b> à commander. On tient compte du stock déjà disponible.",
     onDone:()=>{ const w=el('div'); body.appendChild(w);
-      mcq(w,{kicker:'La règle · 4 pts', q:"Sur quoi te bases-tu pour prévoir les quantités ?",
+      mcq(w,{kicker:'La règle · 4 pts', q:"Sur quoi vous basez-vous pour prévoir les quantités ?",
         opts:[{t:'Les réservations, les ventes et le stock disponible',ok:true},{t:'Les promotions du fournisseur de la semaine'},{t:'Toujours commander large pour ne jamais manquer'}],
         expl:"On prévoit selon les <b>réservations</b>, les <b>ventes</b> et le <b>stock disponible</b>. Les commandes excessives créent du gaspillage.",
         pts:4,n:3,onDone:()=>next('Faire tourner les yaourts',scene4,3)}); after(w); }});
@@ -846,7 +846,7 @@ function scene3(){
 /* 4. ROTATION FEFO (10) */
 function scene4(){
   const {layer, body}=openStep(4,{img:'fefo', caption:'Chambre froide · yaourts',
-    title:'Quel lot en premier ?', brief:"Deux lots de yaourts, encore bons tous les deux. <b>Lequel utilises-tu en premier ?</b>"});
+    title:'Quel lot en premier ?', brief:"Deux lots de yaourts, encore bons tous les deux. <b>Lequel utilisez-vous en premier ?</b>"});
   layer.appendChild(el('div','slip keep',`<div class="t">LOTS EN STOCK</div>Lot A · DLC <b>8 décembre</b><br>Lot B · DLC <b>5 décembre</b>`));
   mcq(body,{kicker:'Le bon lot · 6 pts', q:"Quel lot de yaourts faut-il utiliser en priorité ?",
     opts:[{t:'Le lot B (DLC au 5 décembre)',ok:true},{t:'Le lot A (DLC au 8 décembre)'},{t:"Peu importe, tant qu'ils sont dans le froid"}],
@@ -861,7 +861,7 @@ function scene4(){
 /* 5. QUI FAIT QUOI (12) */
 function scene5(){
   const {layer, body}=openStep(5,{img:'bilan', caption:'Une responsabilité partagée',
-    title:"L'entreprise ou moi ?", brief:"Chaque carte est une action contre le gaspillage. <b>Qui s'en occupe ?</b> L'entreprise, ou toi en tant que salarié. 1,5 point par carte."});
+    title:"L'entreprise ou moi ?", brief:"Chaque carte est une action contre le gaspillage. <b>Qui s'en occupe ?</b> L'entreprise, ou vous en tant que salarié. 1,5 point par carte."});
   sortGame(layer, body, {n:5, per:1.5,
     bins:{ent:{t:"L'entreprise",i:'🏢'},moi:{t:'Moi, salarié',i:'🧑‍🍳'}},
     items:[
@@ -880,7 +880,7 @@ function scene5(){
 /* 6. ÉTIQUETAGE APRÈS OUVERTURE (8) */
 function scene6(){
   const {body}=openStep(6,{img:'etiquette', caption:'Produits ouverts',
-    title:"Que noter sur l'étiquette ?", brief:"Tu viens d'ouvrir un pot de sauce tomate. <b>Coche tout ce que tu dois écrire</b> sur l'étiquette, puis valide."});
+    title:"Que noter sur l'étiquette ?", brief:"Vous venez d'ouvrir un pot de sauce tomate. <b>Cochez tout ce que vous devez écrire</b> sur l'étiquette, puis validez."});
   checklist(body,{n:6, per:2, bonus:2, label:"Valider l'étiquette",
     acts:[
       {t:'Le nom du produit',ok:true},
@@ -896,7 +896,7 @@ function scene6(){
 /* 7. DLC / DDM (8) */
 function scene7(){
   const {body}=openStep(7,{img:'dates', caption:'Contrôle des dates',
-    title:"La sécurité d'abord", brief:"<b>Glisse chaque carte</b> : à droite si c'est vrai, à gauche si c'est faux (ou utilise les boutons). 2 points par carte."});
+    title:"La sécurité d'abord", brief:"<b>Glissez chaque carte</b> : à droite si c'est vrai, à gauche si c'est faux (ou utilisez les boutons). 2 points par carte."});
   swipeDeck(body,[
     {t:'Une DLC est dépassée, mais le produit sent bon : je peux le servir.',v:false,e:"<b>Jamais</b> après une DLC (« à consommer jusqu'au »). La sécurité alimentaire passe avant tout."},
     {t:"Une DDM dépassée ne rend pas forcément le produit dangereux.",v:true,e:"DDM (« de préférence avant ») : on <b>vérifie</b> la conservation, l'emballage et la procédure avant d'utiliser."},
@@ -908,7 +908,7 @@ function scene7(){
 /* 8. RÉCEPTION (10) */
 function scene8(){
   const {body}=openStep(8,{img:'reception', caption:'Réception de la livraison',
-    title:'Le livreur est là', brief:"Une livraison arrive. <b>Coche tout ce que tu fais</b> pour éviter les pertes dès la réception."});
+    title:'Le livreur est là', brief:"Une livraison arrive. <b>Cochez tout ce que vous faites</b> pour éviter les pertes dès la réception."});
   checklist(body,{n:8, per:2, bonus:2, label:'Valider mes contrôles',
     acts:[
       {t:"Vérifier l'état des emballages",ok:true},
@@ -932,8 +932,8 @@ function scene9(){
       mcq(w,{kicker:'La priorité · 3 pts', q:"Qu'est-ce qui passe <b>en premier</b> dans la lutte contre le gaspillage ?",
         opts:[{t:'Éviter les pertes (prévenir)',ok:true},{t:'Bien trier les biodéchets'},{t:'Composter tous les restes'}],
         expl:"<b>Prévenir est prioritaire.</b> Le tri et la valorisation des biodéchets viennent quand les pertes n'ont pas pu être évitées.",
-        pts:3,n:9,onDone:()=>{ const w2=el('div','q',`<div class="q-kicker">Le bon bac · 3 pts</div><p class="q-text">Les épluchures et restes impossibles à éviter : <b>touche sur la photo le bac des biodéchets.</b></p>`); body.appendChild(w2);
-          photoPick(layer, w2, {pts:3, n:9, help:'👆 Touche une poubelle sur la photo.',
+        pts:3,n:9,onDone:()=>{ const w2=el('div','q',`<div class="q-kicker">Le bon bac · 3 pts</div><p class="q-text">Les épluchures et restes impossibles à éviter : <b>touchez sur la photo le bac des biodéchets.</b></p>`); body.appendChild(w2);
+          photoPick(layer, w2, {pts:3, n:9, help:'👆 Touchez une poubelle sur la photo.',
             zones:[{r:[69,57,81,99],ok:true,label:'Biodéchets'},{r:[81,55,93,95],ok:false,label:'Recyclage'},{r:[93,53,100,92],ok:false}],
             expl:"Le <b>bac marron</b> des biodéchets : on trie à la source, selon les consignes de l'établissement.",
             onDone:()=>next('Dernière mission : les surplus',scene10,9)}); after(w2); }}); after(w); }});
@@ -943,7 +943,7 @@ function scene9(){
 function scene10(){
   const {body}=openStep(10,{img:'don', caption:'Don à une association',
     title:'Donner plutôt que jeter', brief:"Il reste des produits en trop. <b>Peut-on les donner ?</b>"});
-  mcq(body,{kicker:'Question 1 · 5 pts', q:"Il reste des légumes frais non utilisés, bien conservés. Que fais-tu ?",
+  mcq(body,{kicker:'Question 1 · 5 pts', q:"Il reste des légumes frais non utilisés, bien conservés. Que faites-vous ?",
     opts:[{t:"Je préviens le responsable : on peut les donner si les conditions sanitaires le permettent",ok:true},{t:"Je les emporte chez moi sans rien dire"},{t:"Je les jette, c'est plus simple"}],
     expl:"L'entreprise organise le <b>don des surplus</b> <b>lorsque les conditions sanitaires le permettent</b>.",
     pts:5,n:10,onDone:()=>{ const w=el('div'); body.appendChild(w);
@@ -996,7 +996,7 @@ function summary(){
   $('#again').onclick=restart;
   $('#end').onclick=()=>{
     try{ window.parent.postMessage({type:'serious-game-complete',game:'cshcr-lutte-gaspillage',score,passed},'*'); }catch(e){}
-    toast(passed?'Bravo ! Tu peux passer à la suite du module.':'Relis les points à revoir, puis retente ta chance.');
+    toast(passed?'Bravo ! Vous pouvez passer à la suite du module.':'Relisez les points à revoir, puis retentez votre chance.');
   };
 }
 

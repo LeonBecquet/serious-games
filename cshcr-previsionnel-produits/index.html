@@ -350,7 +350,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .spot.done + .spot-tag{background:#2e9d5a;color:#fff}
 .stage.act,.stage.hunt{box-shadow:0 0 0 4px #ffb347,0 20px 50px rgba(0,0,0,.45);animation:stageglow 1.6s infinite}
 @keyframes stageglow{50%{box-shadow:0 0 0 8px rgba(255,179,71,.45),0 20px 50px rgba(0,0,0,.45)}}
-.stage.act::after,.stage.hunt::after{content:"👆 Touche la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
+.stage.act::after,.stage.hunt::after{content:"👆 Touchez la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
 .hintz{position:absolute;border:4px dashed #ffb347;border-radius:14px;background:rgba(255,179,71,.18);animation:ring2 .8s infinite;pointer-events:none;z-index:3}
 .toast{font-size:16px;padding:12px 20px}
@@ -575,7 +575,7 @@ function openStep(n, {img, caption, title, brief}){
   $('#stage').classList.remove('hunt','act'); $('#stage').onclick=null;
   const layer=$('#layer'); layer.innerHTML = caption?`<div class="caption">${caption}</div>`:'';
   $('#info-title').innerHTML=title; $('#info-brief').innerHTML=brief; $('#info-badge').textContent=String(n).padStart(2,'0')+'/10';
-  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Ta mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
+  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Votre mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
   const f=$('#tk-foot'); f.innerHTML=''; f.classList.remove('on');
   document.querySelectorAll('.stamp').forEach(x=>x.remove());
   fit();
@@ -588,7 +588,7 @@ function next(label, fn, n){
   $('#stage').classList.remove('hunt','act');
   const b=el('button','btn hot go','👉 '+label+' →'); b.onclick=fn; f.appendChild(b); f.classList.add('on');
   setTimeout(()=>{ if(window.innerWidth<=900) f.scrollIntoView({behavior:'smooth',block:'center'}); },600);
-  setTimeout(()=>{ if(b.isConnected) toast('👉 Clique sur le bouton orange pour continuer'); },5000);
+  setTimeout(()=>{ if(b.isConnected) toast('👉 Cliquez sur le bouton orange pour continuer'); },5000);
 }
 
 function feedback(box, kind, html){ box.className='fb on '+kind; box.innerHTML=`<span class="fb-ic">${kind==='good'?'✅':kind==='bad'?'❌':'💡'}</span><div>${html}</div>`; }
@@ -659,7 +659,7 @@ function checklist(body,{acts,n,per,bonus,label,expl,onDone}){
 function spotsQuiz(layer, body, zones, n, onAll){
   let done=0;
   const qzone=el('div'); body.appendChild(qzone);
-  const help=el('div','fb on info','👆 Touche un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
+  const help=el('div','fb on info','👆 Touchez un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
   zones.forEach((z,i)=>{
     const s=el('button','spot',String(i+1)); s.style.left=z.x+'%'; s.style.top=z.y+'%'; s.setAttribute('aria-label',z.tag);
     const tag=el('div','spot-tag',z.tag); tag.style.left=z.x+'%'; tag.style.top=z.y+'%'; if(z.y>80) tag.style.marginTop='-50px';
@@ -769,7 +769,7 @@ function photoPick(layer, body, {zones, pts, n, help, expl, onDone}){
   st.onclick=e=>{
     const r=st.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100;
     const z=zones.find(z=>x>=z.r[0]&&x<=z.r[2]&&y>=z.r[1]&&y<=z.r[3]);
-    if(!z){ const m=el('div','miss','✕'); m.style.left=x+'%'; m.style.top=y+'%'; layer.appendChild(m); setTimeout(()=>m.remove(),900); toast('Touche un des objets indiqués'); return; }
+    if(!z){ const m=el('div','miss','✕'); m.style.left=x+'%'; m.style.top=y+'%'; layer.appendChild(m); setTimeout(()=>m.remove(),900); toast('Touchez un des objets indiqués'); return; }
     st.onclick=null; st.classList.remove('hunt'); h.remove();
     hit(z.ok); if(z.ok) award(n,pts);
     zones.forEach(q=>{ if(!q.label) return; const [x1,y1,x2,y2]=q.r; const d=el('div','found'+(q.ok?'':' missed'),`<span>${q.ok?'✓ ':''}${q.label}</span>`); Object.assign(d.style,{left:x1+'%',top:y1+'%',width:(x2-x1)+'%',height:(y2-y1)+'%'}); layer.appendChild(d); });
@@ -810,7 +810,7 @@ function pairGame(body,{left,right,n,per,expl,onEnd}){
       const b=el('button','dish'+(pick===m.k?' pick':''),`<span class="ico">${m.ico||'📄'}</span><span><b>${m.t}</b></span><span class="as">${assign[m.k]?'✓ choisi':'—'}</span>`);
       b.dataset.k=m.k; b.onclick=()=>{ if(val._done) return; pick=m.k; draw(); }; list.appendChild(b);
     });
-    hint.innerHTML = pick? '👉 <b>'+left.find(m=>m.k===pick).t+'</b> : touche sa bonne définition ci-dessous' : 'Toutes les paires sont faites : valide (ou touche une carte pour changer).';
+    hint.innerHTML = pick? '👉 <b>'+left.find(m=>m.k===pick).t+'</b> : touchez sa bonne définition ci-dessous' : 'Toutes les paires sont faites : validez (ou touchez une carte pour changer).';
     pBox.querySelectorAll('.opt').forEach(b=>{ const used=Object.entries(assign).find(([m,p])=>p===b.dataset.k); b.classList.toggle('sel',!!used); b.querySelector('.k').textContent= used? (left.find(x=>x.k===used[0]).ico||'✓') : '·'; b.disabled=val._done; });
     val.disabled=Object.keys(assign).length<left.length||val._done;
   }
@@ -856,10 +856,10 @@ function intro(){
       <div>
         <div class="kicker"><span>CAP CSHCR</span><span>SERIOUS GAME</span><span>≈ 15 MIN</span></div>
         <h1>Lundi, 10 h.<br>Le <em>brunch</em> de dimanche<br>se prépare.</h1>
-        <p class="lead">60 couverts sont réservés pour le brunch. Le responsable te demande de prévoir ce qu'il faut commander : ni trop (gaspillage), ni trop peu (rupture). Garde une calculatrice à côté de toi.</p>
+        <p class="lead">60 couverts sont réservés pour le brunch. Le responsable vous demande de prévoir ce qu'il faut commander : ni trop (gaspillage), ni trop peu (rupture). Gardez une calculatrice à côté de vous.</p>
         <div class="rules">
           <div><i>📋</i><span><b>10 missions</b> à réussir : chacune rapporte des points.</span></div>
-          <div><i>🎯</i><span>Une seule tentative par question. Calcule avant de répondre.</span></div>
+          <div><i>🎯</i><span>Une seule tentative par question. Calculez avant de répondre.</span></div>
           <div><i>✅</i><span>Mission réussie à partir de <b>70 / 100</b>.</span></div>
         </div>
         <button class="btn hot" id="go">Préparer la commande →</button>
@@ -877,7 +877,7 @@ const slip=(layer,t,h)=>layer.appendChild(el('div','slip keep',`<div class="t">$
 /* 1 (8) */
 function scene1(){
   const {body}=openStep(1,{img:'mission', caption:'Le cahier de réservations',
-    title:'Pourquoi un prévisionnel ?', brief:"Le responsable ouvre le cahier de réservations. <b>Réponds aux 2 questions.</b>"});
+    title:'Pourquoi un prévisionnel ?', brief:"Le responsable ouvre le cahier de réservations. <b>Répondez aux 2 questions.</b>"});
   mcq(body,{kicker:'Question 1 · 4 pts', q:"Que se passe-t-il quand on commande « au jugé », sans calculer ?",
     opts:[{t:'On risque la rupture ou le gaspillage',ok:true},{t:"On économise du temps et de l'argent"},{t:'Rien : le fournisseur corrige la commande'}],
     expl:"Commander au jugé mène soit à la <b>rupture</b>, soit au <b>gaspillage</b>.",
@@ -890,7 +890,7 @@ function scene1(){
 /* 2 (12) */
 function scene2(){
   const {body}=openStep(2,{img:'methode', caption:'La méthode',
-    title:'La méthode en 4 étapes', brief:"<b>Touche les 4 étapes dans le bon ordre.</b> 2 points par bonne place."});
+    title:'La méthode en 4 étapes', brief:"<b>Touchez les 4 étapes dans le bon ordre.</b> 2 points par bonne place."});
   orderGame(body,{n:2, per:2, items:["Estimer l'activité","Calculer le besoin","Déduire le stock et ajouter une petite sécurité","Arrondir au conditionnement du fournisseur"],
     expl:"On <b>estime</b> l'activité, on <b>calcule</b> le besoin, on <b>déduit</b> le stock (+ sécurité), on <b>arrondit</b> au conditionnement.",
     onEnd:()=>chain(body,w=>mcq(w,{kicker:'La formule · 4 pts', q:"Quantité à commander = ?",
@@ -902,7 +902,7 @@ function scene2(){
 /* 3 (10) */
 function scene3(){
   const {layer, body}=openStep(3,{img:'methode', caption:"Jus d'orange · brunch",
-    title:"Le jus d'orange du brunch", brief:"60 couverts, <b>20 cl</b> de jus par personne. Calcule le besoin, puis la commande."});
+    title:"Le jus d'orange du brunch", brief:"60 couverts, <b>20 cl</b> de jus par personne. Calculez le besoin, puis la commande."});
   slip(layer,"JUS D'ORANGE",'Couverts : <b>60</b><br>Par personne : <b>20 cl</b><br>En stock : <b>4 L</b> · Sécurité : <b>2 L</b><br>Bouteilles de <b>1 L</b>');
   counter(body,{kicker:'Le besoin · 4 pts', q:"60 × 20 cl = 1 200 cl. Combien de <b>litres</b> ?",start:0,min:0,max:60,unit:'L',good:12,pts:4,n:3,
     expl:"<b>1 200 cl = 12 L</b> (100 cl = 1 L).",
@@ -939,7 +939,7 @@ function scene5(){
 /* 6 (10) */
 function scene6(){
   const {body}=openStep(6,{img:'meteo', caption:'Terrasse un jour de soleil',
-    title:'Ajuster selon les événements', brief:"<b>Glisse chaque carte</b> : à droite si c'est vrai, à gauche si c'est faux (ou utilise les boutons). 2 points par carte."});
+    title:'Ajuster selon les événements', brief:"<b>Glissez chaque carte</b> : à droite si c'est vrai, à gauche si c'est faux (ou utilisez les boutons). 2 points par carte."});
   swipeDeck(body,[
     {t:'Soleil et chaleur : on vend plus de boissons fraîches en terrasse.',v:true,e:"La <b>météo</b> change les ventes : plus de boissons fraîches quand il fait chaud."},
     {t:'Un match retransmis ne change rien au bar.',v:false,e:"Un <b>événement local</b> (match, marché, concert) amène plus de passage au bar."},
@@ -954,7 +954,7 @@ function scene7(){
   const {layer, body}=openStep(7,{img:'semaine', caption:'Réserve · eau minérale',
     title:"L'eau de la semaine", brief:"La semaine prévoit <b>315 couverts</b>. On compte <b>0,5 bouteille</b> d'eau de 75 cl par couvert."});
   slip(layer,'EAU MINÉRALE 75 CL','Couverts : <b>315</b><br>Par couvert : <b>0,5</b><br>Stock : <b>40</b> · Packs de <b>12</b>');
-  mcq(body,{kicker:"L'arrondi · 4 pts", q:"315 × 0,5 = <b>157,5</b> bouteilles. Combien en comptes-tu ?",
+  mcq(body,{kicker:"L'arrondi · 4 pts", q:"315 × 0,5 = <b>157,5</b> bouteilles. Combien en comptez-vous ?",
     opts:[{t:'158 bouteilles',ok:true},{t:'157 bouteilles'},{t:'157,5 bouteilles'}],
     expl:"On ne commande pas de demi-bouteille : on <b>arrondit au-dessus</b>, soit <b>158</b>.",
     pts:4,n:7,onDone:()=>chain(body,w=>counter(w,{kicker:'Les packs · 6 pts', q:"158 − 40 en stock = 118 bouteilles. Combien de <b>packs de 12</b> commander ?",start:5,min:0,max:30,unit:'packs',good:10,pts:6,n:7,
@@ -965,8 +965,8 @@ function scene7(){
 /* 8 (10) */
 function scene8(){
   const {body}=openStep(8,{img:'pain', caption:'Livraison du boulanger',
-    title:'Le pain, un produit très frais', brief:"Le boulanger livre chaque matin. <b>Réponds aux 2 questions.</b>"});
-  mcq(body,{kicker:'Question 1 · 5 pts', q:"Comment commandes-tu le pain pour la semaine ?",
+    title:'Le pain, un produit très frais', brief:"Le boulanger livre chaque matin. <b>Répondez aux 2 questions.</b>"});
+  mcq(body,{kicker:'Question 1 · 5 pts', q:"Comment commandez-vous le pain pour la semaine ?",
     opts:[{t:'Chaque jour, selon les couverts du lendemain',ok:true},{t:"Toute la semaine d'un coup, le lundi"},{t:'Une grosse quantité pour ne jamais en manquer'}],
     expl:"Le pain est à <b>date très courte</b> : on commande <b>chaque jour</b> selon les couverts du lendemain.",
     pts:5,n:8,onDone:()=>chain(body,w=>mcq(w,{kicker:'Question 2 · 5 pts', q:"Pour un produit frais à date courte, la marge de sécurité doit être…",
@@ -991,8 +991,8 @@ function scene9(){
 /* 10 (10) */
 function scene10(){
   const {layer, body}=openStep(10,{img:'match', caption:'Le bar avant le match',
-    title:'Samedi, grand match au bar', brief:"Un grand match de football est retransmis samedi soir. <b>Prépare le bar.</b>"});
-  mcq(body,{kicker:'La bière · 4 pts', q:"Comment adaptes-tu la commande de bière ?",
+    title:'Samedi, grand match au bar', brief:"Un grand match de football est retransmis samedi soir. <b>Préparez le bar.</b>"});
+  mcq(body,{kicker:'La bière · 4 pts', q:"Comment adaptez-vous la commande de bière ?",
     opts:[{t:"Je regarde les ventes d'un soir de match, je prévois plus et je commande tôt, avec le responsable",ok:true},{t:'Je commande comme un samedi normal'},{t:'Je double tout le stock du bar sans calculer'}],
     expl:"On regarde les <b>ventes d'un précédent soir de match</b>, on prévoit <b>plus</b>, et on commande <b>assez tôt</b> pour le délai de livraison, <b>en accord avec le responsable</b>.",
     pts:4,n:10,onDone:()=>{ slip(layer,'JUS DE FRUITS · SEMAINE','Prévus : <b>140 verres de 20 cl</b><br>= 2 800 cl = <b>28 L</b><br>En stock : <b>6 bouteilles de 1 L</b><br>Cartons de <b>6</b>');
@@ -1044,7 +1044,7 @@ function summary(){
   $('#again').onclick=restart;
   $('#end').onclick=()=>{
     try{ window.parent.postMessage({type:'serious-game-complete',game:GAME.id,score,passed},'*'); }catch(e){}
-    toast(passed?'Bravo ! Tu peux passer à la suite du module.':'Relis les points à revoir, puis retente ta chance.');
+    toast(passed?'Bravo ! Vous pouvez passer à la suite du module.':'Relisez les points à revoir, puis retentez votre chance.');
   };
 }
 

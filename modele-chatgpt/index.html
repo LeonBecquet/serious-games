@@ -350,7 +350,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .spot.done + .spot-tag{background:#2e9d5a;color:#fff}
 .stage.act,.stage.hunt{box-shadow:0 0 0 4px #ffb347,0 20px 50px rgba(0,0,0,.45);animation:stageglow 1.6s infinite}
 @keyframes stageglow{50%{box-shadow:0 0 0 8px rgba(255,179,71,.45),0 20px 50px rgba(0,0,0,.45)}}
-.stage.act::after,.stage.hunt::after{content:"👆 Touche la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
+.stage.act::after,.stage.hunt::after{content:"👆 Touchez la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
 .hintz{position:absolute;border:4px dashed #ffb347;border-radius:14px;background:rgba(255,179,71,.18);animation:ring2 .8s infinite;pointer-events:none;z-index:3}
 .toast{font-size:16px;padding:12px 20px}
@@ -579,7 +579,7 @@ function openStep(n, {img, caption, title, brief}){
   $('#stage').classList.remove('hunt','act'); $('#stage').onclick=null;
   const layer=$('#layer'); layer.innerHTML = caption?`<div class="caption">${caption}</div>`:'';
   $('#info-title').innerHTML=title; $('#info-brief').innerHTML=brief; $('#info-badge').textContent=String(n).padStart(2,'0')+'/10';
-  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Ta mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
+  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Votre mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
   const f=$('#tk-foot'); f.innerHTML=''; f.classList.remove('on');
   document.querySelectorAll('.stamp').forEach(x=>x.remove());
   fit();
@@ -592,7 +592,7 @@ function next(label, fn, n){
   $('#stage').classList.remove('hunt','act');
   const b=el('button','btn hot go','👉 '+label+' →'); b.onclick=fn; f.appendChild(b); f.classList.add('on');
   setTimeout(()=>{ if(window.innerWidth<=900) f.scrollIntoView({behavior:'smooth',block:'center'}); },600);
-  setTimeout(()=>{ if(b.isConnected) toast('👉 Clique sur le bouton orange pour continuer'); },5000);
+  setTimeout(()=>{ if(b.isConnected) toast('👉 Cliquez sur le bouton orange pour continuer'); },5000);
 }
 
 function feedback(box, kind, html){ box.className='fb on '+kind; box.innerHTML=`<span class="fb-ic">${kind==='good'?'✅':kind==='bad'?'❌':'💡'}</span><div>${html}</div>`; }
@@ -663,7 +663,7 @@ function checklist(body,{acts,n,per,bonus,label,expl,onDone}){
 function spotsQuiz(layer, body, zones, n, onAll){
   let done=0;
   const qzone=el('div'); body.appendChild(qzone);
-  const help=el('div','fb on info','👆 Touche un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
+  const help=el('div','fb on info','👆 Touchez un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
   zones.forEach((z,i)=>{
     const s=el('button','spot',String(i+1)); s.style.left=z.x+'%'; s.style.top=z.y+'%'; s.setAttribute('aria-label',z.tag);
     const tag=el('div','spot-tag',z.tag); tag.style.left=z.x+'%'; tag.style.top=z.y+'%'; if(z.y>80) tag.style.marginTop='-50px';
@@ -773,7 +773,7 @@ function photoPick(layer, body, {zones, pts, n, help, expl, onDone}){
   st.onclick=e=>{
     const r=st.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100;
     const z=zones.find(z=>x>=z.r[0]&&x<=z.r[2]&&y>=z.r[1]&&y<=z.r[3]);
-    if(!z){ const m=el('div','miss','✕'); m.style.left=x+'%'; m.style.top=y+'%'; layer.appendChild(m); setTimeout(()=>m.remove(),900); toast('Touche un des objets indiqués'); return; }
+    if(!z){ const m=el('div','miss','✕'); m.style.left=x+'%'; m.style.top=y+'%'; layer.appendChild(m); setTimeout(()=>m.remove(),900); toast('Touchez un des objets indiqués'); return; }
     st.onclick=null; st.classList.remove('hunt'); h.remove();
     hit(z.ok); if(z.ok) award(n,pts);
     zones.forEach(q=>{ if(!q.label) return; const [x1,y1,x2,y2]=q.r; const d=el('div','found'+(q.ok?'':' missed'),`<span>${q.ok?'✓ ':''}${q.label}</span>`); Object.assign(d.style,{left:x1+'%',top:y1+'%',width:(x2-x1)+'%',height:(y2-y1)+'%'}); layer.appendChild(d); });
@@ -814,7 +814,7 @@ function pairGame(body,{left,right,n,per,expl,onEnd}){
       const b=el('button','dish'+(pick===m.k?' pick':''),`<span class="ico">${m.ico||'📄'}</span><span><b>${m.t}</b></span><span class="as">${assign[m.k]?'✓ choisi':'—'}</span>`);
       b.dataset.k=m.k; b.onclick=()=>{ if(val._done) return; pick=m.k; draw(); }; list.appendChild(b);
     });
-    hint.innerHTML = pick? '👉 <b>'+left.find(m=>m.k===pick).t+'</b> : touche sa bonne définition ci-dessous' : 'Toutes les paires sont faites : valide (ou touche une carte pour changer).';
+    hint.innerHTML = pick? '👉 <b>'+left.find(m=>m.k===pick).t+'</b> : touchez sa bonne définition ci-dessous' : 'Toutes les paires sont faites : validez (ou touchez une carte pour changer).';
     pBox.querySelectorAll('.opt').forEach(b=>{ const used=Object.entries(assign).find(([m,p])=>p===b.dataset.k); b.classList.toggle('sel',!!used); b.querySelector('.k').textContent= used? (left.find(x=>x.k===used[0]).ico||'✓') : '·'; b.disabled=val._done; });
     val.disabled=Object.keys(assign).length<left.length||val._done;
   }
@@ -859,11 +859,11 @@ function intro(){
     <div class="cover-card">
       <div>
         <div class="kicker"><span>CAP CSHCR</span><span>SERIOUS GAME</span><span>≈ 15 MIN</span></div>
-        <h1>Mardi, 9 h.<br>Le livreur<br>te tend <em>un papier.</em></h1>
-        <p class="lead">C'est la livraison de boissons. Avant de signer, tu dois savoir quels documents existent, à quoi ils servent et ce qu'il faut vérifier. Un papier signé trop vite peut coûter cher au restaurant.</p>
+        <h1>Mardi, 9 h.<br>Le livreur<br>vous tend <em>un papier.</em></h1>
+        <p class="lead">C'est la livraison de boissons. Avant de signer, vous devez savoir quels documents existent, à quoi ils servent et ce qu'il faut vérifier. Un papier signé trop vite peut coûter cher au restaurant.</p>
         <div class="rules">
           <div><i>📄</i><span><b>10 missions</b> à réussir : chacune rapporte des points.</span></div>
-          <div><i>🎯</i><span>Une seule tentative par question. Lis bien avant de répondre.</span></div>
+          <div><i>🎯</i><span>Une seule tentative par question. Lisez bien avant de répondre.</span></div>
           <div><i>✅</i><span>Mission réussie à partir de <b>70 / 100</b>.</span></div>
         </div>
         <button class="btn hot" id="go">Accueillir le livreur →</button>
@@ -880,11 +880,11 @@ function intro(){
 /* 1 (8) */
 function scene1(){
   const {body}=openStep(1,{img:'livraison', caption:'Quai de livraison · 9 h',
-    title:'« Une petite signature ? »', brief:"Le livreur de boissons arrive et te tend un document. <b>Réponds aux 2 questions.</b>"});
-  mcq(body,{kicker:'Question 1 · 4 pts', q:"Comment s'appelle le document que le livreur te tend avec la marchandise ?",
+    title:'« Une petite signature ? »', brief:"Le livreur de boissons arrive et vous tend un document. <b>Répondez aux 2 questions.</b>"});
+  mcq(body,{kicker:'Question 1 · 4 pts', q:"Comment s'appelle le document que le livreur vous tend avec la marchandise ?",
     opts:[{t:'Le bon de livraison',ok:true},{t:'La facture'},{t:'Le bon de commande'}],
     expl:"Le <b>bon de livraison</b> accompagne la marchandise et liste ce qui est livré. C'est le fournisseur qui l'établit.",
-    pts:4,n:1,onDone:()=>chain(body,w=>mcq(w,{kicker:'Question 2 · 4 pts', q:"Que fais-tu avant de le signer ?",
+    pts:4,n:1,onDone:()=>chain(body,w=>mcq(w,{kicker:'Question 2 · 4 pts', q:"Que faites-vous avant de le signer ?",
       opts:[{t:'Je contrôle la livraison en la comparant au bon de commande',ok:true},{t:'Je signe vite pour ne pas retarder le livreur'},{t:'Je signe, et je contrôlerai les cartons plus tard'}],
       expl:"On ne signe <b>jamais</b> un bon de livraison sans avoir <b>contrôlé</b> la marchandise.",
       pts:4,n:1,onDone:()=>next('Remettre les documents dans l\'ordre',scene2,1)}))});
@@ -893,7 +893,7 @@ function scene1(){
 /* 2 (10) */
 function scene2(){
   const {body}=openStep(2,{img:'commande', caption:'Bureau · classeur des fournisseurs',
-    title:'De la commande au paiement', brief:"Chaque étape a son document. <b>Touche les documents dans l'ordre</b>, de la commande jusqu'à la correction. 2 points par bonne place."});
+    title:'De la commande au paiement', brief:"Chaque étape a son document. <b>Touchez les documents dans l'ordre</b>, de la commande jusqu'à la correction. 2 points par bonne place."});
   orderGame(body,{n:2, per:2, items:['Bon de commande','Bon de livraison','Fiche de réception','Facture','Avoir'],
     expl:"On <b>commande</b>, le fournisseur <b>livre</b>, on <b>contrôle</b>, il <b>facture</b>, et il fait un <b>avoir</b> s'il faut corriger.",
     onEnd:()=>next('Qui établit quel document ?',scene3,2)});
@@ -908,7 +908,7 @@ function scene3(){
     items:[
       {t:'Bon de commande',i:'📝',z:'etab',e:'il indique les produits, les quantités, les prix et la date souhaitée'},
       {t:'Bon de livraison',i:'📦',z:'four',e:'il accompagne la marchandise'},
-      {t:'Fiche de réception',i:'✅',z:'etab',e:'elle trace tes contrôles'},
+      {t:'Fiche de réception',i:'✅',z:'etab',e:'elle trace vos contrôles'},
       {t:'Facture',i:'💶',z:'four',e:'elle demande le paiement'},
       {t:'Avoir',i:'↩️',z:'four',e:'il annule ou réduit une facture'},
       {t:"Bon d'économat",i:'🍹',z:'etab',e:'document interne : un service demande des produits à la réserve'}
@@ -919,7 +919,7 @@ function scene3(){
 /* 4 (12) */
 function scene4(){
   const {body}=openStep(4,{img:'controle', caption:'Contrôle de la livraison',
-    title:'Il en manque ?', brief:"Compare le bon de livraison avec ce que tu as compté. <b>Touche la ligne qui pose problème.</b>"});
+    title:'Il en manque ?', brief:"Comparez le bon de livraison avec ce que vous avez compté. <b>Touchez la ligne qui pose problème.</b>"});
   const w=el('div','q',`<div class="q-kicker">Le contrôle · 6 pts</div>`);
   const doc=el('div','label armed doc3',`<div class="top">📦 BON DE LIVRAISON N° 2311 · BOISSONS</div><div class="lf head"><span>Produit</span><b>Sur le BL</b><b>Compté</b></div>`);
   const rows=[['eau','Eau minérale 1 L','36','36'],['lim','Limonade 1,5 L','24','24'],['sir','Sirop de grenadine 70 cl','12','10'],['jus','Jus d\'orange 1 L','18','18']];
@@ -930,8 +930,8 @@ function scene4(){
     if(done) return; done=true; doc.classList.remove('armed');
     const ok=b.dataset.k==='sir'; hit(ok); if(ok) award(4,6);
     doc.querySelector('[data-k="sir"]').classList.add('ok'); if(!ok) b.classList.add('ko');
-    feedback(fb, ok?'good':'bad', (ok?'<b>Exact.</b> ':'<b>Non.</b> ')+"Le BL annonce <b>12 bouteilles de sirop</b>, tu en comptes <b>10</b> : il en manque 2.");
-    chain(body,w2=>mcq(w2,{kicker:'Que fais-tu ? · 6 pts', q:"Il manque 2 bouteilles. Que fais-tu <b>avant de signer</b> ?",
+    feedback(fb, ok?'good':'bad', (ok?'<b>Exact.</b> ':'<b>Non.</b> ')+"Le BL annonce <b>12 bouteilles de sirop</b>, vous en comptez <b>10</b> : il en manque 2.");
+    chain(body,w2=>mcq(w2,{kicker:'Que faites-vous ? · 6 pts', q:"Il manque 2 bouteilles. Que faites-vous <b>avant de signer</b> ?",
       opts:[{t:"Je recompte, j'écris une réserve sur le BL, je signe et je préviens le responsable",ok:true},
             {t:"Je signe le BL tel quel et j'appellerai le fournisseur demain"},
             {t:"Je refuse toute la livraison, sans rien écrire sur le bon"}],
@@ -943,20 +943,20 @@ function scene4(){
 /* 5 (8) */
 function scene5(){
   const {layer, body}=openStep(5,{img:'casse', caption:'Ouverture d\'un carton',
-    title:'Ça coule !', brief:"Dans un carton, il y a un problème. <b>Touche-le sur la photo.</b>"});
-  photoPick(layer, body, {pts:4, n:5, help:'👆 Touche le problème sur la photo.',
+    title:'Ça coule !', brief:"Dans un carton, il y a un problème. <b>Touchez-le sur la photo.</b>"});
+  photoPick(layer, body, {pts:4, n:5, help:'👆 Touchez le problème sur la photo.',
     zones:[{r:[38,25,84,95],ok:true,label:'Bouteilles de sirop cassées'},{r:[83,35,100,72],ok:false,label:'Bon de livraison'}],
     expl:"Des <b>bouteilles de sirop sont cassées</b> : le sirop coule dans le carton.",
-    onDone:()=>chain(body,w=>mcq(w,{kicker:'La réserve · 4 pts', q:"Quelle réserve écris-tu sur le bon de livraison ?",
+    onDone:()=>chain(body,w=>mcq(w,{kicker:'La réserve · 4 pts', q:"Quelle réserve écrivez-vous sur le bon de livraison ?",
       opts:[{t:'« 2 bouteilles de sirop de grenadine cassées »',ok:true},{t:'« Livraison pas terrible »'},{t:'« Problème avec un carton »'}],
-      expl:"Une réserve doit être <b>précise</b> : quoi, combien, quel problème. Fais contresigner le livreur si possible et préviens le responsable.",
+      expl:"Une réserve doit être <b>précise</b> : quoi, combien, quel problème. Faites contresigner le livreur si possible et prévenez le responsable.",
       pts:4,n:5,onDone:()=>next('Contrôler avant de signer',scene6,5)}))});
 }
 
 /* 6 (8) */
 function scene6(){
   const {body}=openStep(6,{img:'signature', caption:'Avant la signature',
-    title:'La liste de contrôle', brief:"Une livraison de produits frais arrive. <b>Coche tout ce que tu vérifies</b> avant de signer, puis valide."});
+    title:'La liste de contrôle', brief:"Une livraison de produits frais arrive. <b>Cochez tout ce que vous vérifiez</b> avant de signer, puis validez."});
   checklist(body,{n:6, per:1, bonus:3, label:'Valider mes contrôles',
     acts:[
       {t:'Les références et les quantités (je compte les colis)',ok:true},
@@ -974,7 +974,7 @@ function scene6(){
 /* 7 (8) */
 function scene7(){
   const {body}=openStep(7,{img:'archives', caption:'Bureau · factures et avoirs',
-    title:'Vrai ou faux ?', brief:"<b>Glisse chaque carte</b> : à droite si c'est vrai, à gauche si c'est faux (ou utilise les boutons). 2 points par carte."});
+    title:'Vrai ou faux ?', brief:"<b>Glissez chaque carte</b> : à droite si c'est vrai, à gauche si c'est faux (ou utilisez les boutons). 2 points par carte."});
   swipeDeck(body,[
     {t:"Un avoir annule ou réduit une facture.",v:true,e:"L'<b>avoir</b> corrige la facture : produit manquant, abîmé ou retourné."},
     {t:"Les factures doivent être gardées 10 ans.",v:true,e:"Les documents comptables comme les <b>factures</b> se conservent <b>dix ans</b>."},
@@ -986,7 +986,7 @@ function scene7(){
 /* 8 (8) */
 function scene8(){
   const {body}=openStep(8,{img:'economat', caption:'Le bar a besoin de sirop',
-    title:'À quoi sert chaque document ?', brief:"Le barman a besoin de 2 bouteilles de sirop. <b>Associe chaque document à son rôle</b> : touche un document, puis sa définition. 2 points par paire."});
+    title:'À quoi sert chaque document ?', brief:"Le barman a besoin de 2 bouteilles de sirop. <b>Associez chaque document à son rôle</b> : touchez un document, puis sa définition. 2 points par paire."});
   pairGame(body,{n:8, per:2,
     left:[{k:'eco',t:"Bon d'économat",ico:'🍹'},{k:'fds',t:'Fiche de stock',ico:'📊'},{k:'avo',t:'Avoir',ico:'↩️'},{k:'bl',t:'Bon de livraison',ico:'📦'}],
     right:[{k:'eco',t:'Permet à un service de demander des produits à la réserve'},{k:'fds',t:"Suit les entrées et les sorties d'un produit"},{k:'avo',t:'Réduit ou annule une facture'},{k:'bl',t:'Accompagne la marchandise'}],
@@ -997,9 +997,9 @@ function scene8(){
 /* 9 (10) */
 function scene9(){
   const {layer, body}=openStep(9,{img:'stock', caption:'Réserve · fiche de stock du sirop',
-    title:'La fiche de stock du sirop', brief:"Mets à jour la fiche de stock du <b>sirop de grenadine</b> après la livraison de ce matin et la demande du bar."});
+    title:'La fiche de stock du sirop', brief:"Mettez à jour la fiche de stock du <b>sirop de grenadine</b> après la livraison de ce matin et la demande du bar."});
   layer.appendChild(el('div','slip keep',`<div class="t">FICHE DE STOCK · SIROP DE GRENADINE</div>Stock lundi soir : <b>6</b><br>Livraison (BL : 12, reçues : 10) : <b>?</b><br>Bon d'économat du bar : <b>− 2</b>`));
-  mcq(body,{kicker:'Question 1 · 4 pts', q:"Combien de bouteilles notes-tu <b>en entrée</b> pour la livraison ?",
+  mcq(body,{kicker:'Question 1 · 4 pts', q:"Combien de bouteilles notez-vous <b>en entrée</b> pour la livraison ?",
     opts:[{t:'10 : ce qui est vraiment arrivé',ok:true},{t:'12 : ce qui est écrit sur le bon de livraison'},{t:'2 : les bouteilles manquantes'}],
     expl:"On note ce qui est <b>vraiment entré</b> en réserve : <b>10 bouteilles</b>. Les 2 manquantes font l'objet d'une réserve et d'un avoir.",
     pts:4,n:9,onDone:()=>chain(body,w=>counter(w,{kicker:'Question 2 · 6 pts', q:"Quel est le <b>stock restant</b> après la sortie pour le bar ?",start:0,min:0,max:40,unit:'bouteilles',good:14,pts:6,n:9,
@@ -1010,11 +1010,11 @@ function scene9(){
 /* 10 (10) */
 function scene10(){
   const {body}=openStep(10,{img:'inventaire', caption:'Inventaire de la réserve',
-    title:"Le comptage réel", brief:"Fin du mois : c'est l'inventaire. <b>Réponds aux 2 questions.</b>"});
+    title:"Le comptage réel", brief:"Fin du mois : c'est l'inventaire. <b>Répondez aux 2 questions.</b>"});
   mcq(body,{kicker:'Question 1 · 4 pts', q:"À quoi sert la fiche d'inventaire ?",
     opts:[{t:'À noter le comptage réel des produits en stock à une date donnée',ok:true},{t:'À demander des produits à la réserve pour le bar'},{t:'À demander le paiement au fournisseur'}],
     expl:"La <b>fiche d'inventaire</b> note le <b>comptage réel</b> des produits en stock à une <b>date donnée</b>.",
-    pts:4,n:10,onDone:()=>chain(body,w=>mcq(w,{kicker:'Question 2 · 6 pts', q:"La fiche de stock dit <b>14</b> bouteilles de sirop. Sur l'étagère, tu en comptes <b>13</b>. Qu'écris-tu sur la fiche d'inventaire ?",
+    pts:4,n:10,onDone:()=>chain(body,w=>mcq(w,{kicker:'Question 2 · 6 pts', q:"La fiche de stock dit <b>14</b> bouteilles de sirop. Sur l'étagère, vous en comptez <b>13</b>. Qu'écrivez-vous sur la fiche d'inventaire ?",
       opts:[{t:'13 : ce que je compte vraiment',ok:true},{t:'14 : ce qui est écrit sur la fiche de stock'},{t:'Rien, je recompterai le mois prochain'}],
       expl:"L'inventaire, c'est le <b>comptage réel</b> : on écrit <b>13</b>. L'écart avec la fiche de stock est signalé au responsable.",
       pts:6,n:10,onDone:()=>next('Terminer la mission',summary,10)}))});
@@ -1063,7 +1063,7 @@ function summary(){
   $('#again').onclick=restart;
   $('#end').onclick=()=>{
     try{ window.parent.postMessage({type:'serious-game-complete',game:GAME.id,score,passed},'*'); }catch(e){}
-    toast(passed?'Bravo ! Tu peux passer à la suite du module.':'Relis les points à revoir, puis retente ta chance.');
+    toast(passed?'Bravo ! Vous pouvez passer à la suite du module.':'Relisez les points à revoir, puis retentez votre chance.');
   };
 }
 

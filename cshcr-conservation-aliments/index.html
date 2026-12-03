@@ -350,7 +350,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .spot.done + .spot-tag{background:#2e9d5a;color:#fff}
 .stage.act,.stage.hunt{box-shadow:0 0 0 4px #ffb347,0 20px 50px rgba(0,0,0,.45);animation:stageglow 1.6s infinite}
 @keyframes stageglow{50%{box-shadow:0 0 0 8px rgba(255,179,71,.45),0 20px 50px rgba(0,0,0,.45)}}
-.stage.act::after,.stage.hunt::after{content:"👆 Touche la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
+.stage.act::after,.stage.hunt::after{content:"👆 Touchez la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
 .hintz{position:absolute;border:4px dashed #ffb347;border-radius:14px;background:rgba(255,179,71,.18);animation:ring2 .8s infinite;pointer-events:none;z-index:3}
 .toast{font-size:16px;padding:12px 20px}
@@ -567,7 +567,7 @@ function openStep(n, {img, caption, title, brief}){
   $('#stage').classList.remove('hunt','act'); $('#stage').onclick=null;
   const layer=$('#layer'); layer.innerHTML = caption?`<div class="caption">${caption}</div>`:'';
   $('#info-title').innerHTML=title; $('#info-brief').innerHTML=brief; $('#info-badge').textContent=String(n).padStart(2,'0')+'/10';
-  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Ta mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
+  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Votre mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
   const f=$('#tk-foot'); f.innerHTML=''; f.classList.remove('on');
   document.querySelectorAll('.stamp').forEach(x=>x.remove());
   fit();
@@ -580,7 +580,7 @@ function next(label, fn, n){
   $('#stage').classList.remove('hunt','act');
   const b=el('button','btn hot go','👉 '+label+' →'); b.onclick=fn; f.appendChild(b); f.classList.add('on');
   setTimeout(()=>{ if(window.innerWidth<=900) f.scrollIntoView({behavior:'smooth',block:'center'}); },600);
-  setTimeout(()=>{ if(b.isConnected) toast('👉 Clique sur le bouton orange pour continuer'); },5000);
+  setTimeout(()=>{ if(b.isConnected) toast('👉 Cliquez sur le bouton orange pour continuer'); },5000);
 }
 
 function feedback(box, kind, html){ box.className='fb on '+kind; box.innerHTML=`<span class="fb-ic">${kind==='good'?'✅':kind==='bad'?'❌':'💡'}</span><div>${html}</div>`; }
@@ -651,7 +651,7 @@ function checklist(body,{acts,n,per,bonus,label,expl,onDone}){
 function spotsQuiz(layer, body, zones, n, onAll){
   let done=0;
   const qzone=el('div'); body.appendChild(qzone);
-  const help=el('div','fb on info','👆 Touche un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
+  const help=el('div','fb on info','👆 Touchez un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
   zones.forEach((z,i)=>{
     const s=el('button','spot',String(i+1)); s.style.left=z.x+'%'; s.style.top=z.y+'%'; s.setAttribute('aria-label',z.tag);
     const tag=el('div','spot-tag',z.tag); tag.style.left=z.x+'%'; tag.style.top=z.y+'%'; if(z.y>80) tag.style.marginTop='-50px';
@@ -729,7 +729,7 @@ function intro(){
         <p class="lead">Lait UHT, poisson frais, pâtes sèches, légumes surgelés… Tout doit être contrôlé et rangé au bon endroit, sans risque pour les clients et sans rien gaspiller.</p>
         <div class="rules">
           <div><i>📦</i><span><b>10 bons de livraison</b> à traiter : chacun rapporte des points.</span></div>
-          <div><i>🎯</i><span>Une seule tentative par question. Lis bien avant de répondre.</span></div>
+          <div><i>🎯</i><span>Une seule tentative par question. Lisez bien avant de répondre.</span></div>
           <div><i>✅</i><span>Mission validée à partir de <b>70 / 100</b>.</span></div>
         </div>
         <button class="btn hot" id="go">Réceptionner la livraison →</button>
@@ -748,7 +748,7 @@ function intro(){
    ========================================================= */
 function scene1(){
   const {layer, body}=openStep(1,{img:'controle', caption:'Quai de réception · 7 h 30',
-    title:'Le livreur attend ta signature', brief:"Avant de signer le bon de livraison, tu contrôles la marchandise. <b>Coche tout ce que tu vérifies</b>, puis valide."});
+    title:'Le livreur attend votre signature', brief:"Avant de signer le bon de livraison, vous contrôlez la marchandise. <b>Cochez tout ce que vous vérifiez</b>, puis validez."});
   checklist(body,{n:1, per:1, bonus:2, label:'Valider mes contrôles',
     acts:[
       {t:'La température des produits froids',ok:true},
@@ -763,7 +763,7 @@ function scene1(){
   function part2(){
     const lcd=el('div','probe-lcd',`<div class="lbl">SONDE · POISSON FRAIS</div><div class="val">+1,8 °C</div>`); layer.appendChild(lcd);
     const w=el('div'); body.appendChild(w);
-    mcq(w,{kicker:'Le poisson frais · 4 pts', q:"Sur glace, le poisson affiche <b>+1,8 °C</b>. Qu'en conclus-tu ?",
+    mcq(w,{kicker:'Le poisson frais · 4 pts', q:"Sur glace, le poisson affiche <b>+1,8 °C</b>. Qu'en concluez-vous ?",
       opts:[{t:"Conforme : le poisson frais se garde proche de la glace fondante",ok:true},
             {t:"Non conforme : le poisson frais doit être livré à −18 °C"},
             {t:"Non conforme : il doit être entre +6 et +8 °C pour garder sa texture"}],
@@ -778,7 +778,7 @@ function scene1(){
    ========================================================= */
 function scene2(){
   const {body}=openStep(2,{img:'reception', caption:'La livraison est sur le plan de travail',
-    title:'Chaque mode a son principe', brief:"<b>Touche un mode de conservation</b>, puis le <b>principe</b> qui lui correspond. 2 points par bonne paire."});
+    title:'Chaque mode a son principe', brief:"<b>Touchez un mode de conservation</b>, puis le <b>principe</b> qui lui correspond. 2 points par bonne paire."});
   const modes=[
     {k:'ref', ico:'❄️', t:'Réfrigération', ex:'yaourts, viande fraîche'},
     {k:'con', ico:'🧊', t:'Congélation / surgélation', ex:'légumes surgelés'},
@@ -803,7 +803,7 @@ function scene2(){
       const b=el('button','dish'+(pick===m.k?' pick':''),`<span class="ico">${m.ico}</span><span><b>${m.t}</b><br><small style="color:#8a7f68">${m.ex}</small></span><span class="as">${assign[m.k]?'✓ choisi':'—'}</span>`);
       b.dataset.k=m.k; b.onclick=()=>{ if(val._done) return; pick=m.k; draw(); }; list.appendChild(b);
     });
-    hint.textContent = pick? 'Mode sélectionné : '+modes.find(m=>m.k===pick).t+' → choisis son principe' : 'Toutes les paires sont faites : valide (ou touche un mode pour changer).';
+    hint.textContent = pick? 'Mode sélectionné : '+modes.find(m=>m.k===pick).t+' → choisissez son principe' : 'Toutes les paires sont faites : validez (ou touchez un mode pour changer).';
     pBox.querySelectorAll('.opt').forEach(b=>{ const used=Object.entries(assign).find(([m,p])=>p===b.dataset.k); b.classList.toggle('sel',!!used); b.querySelector('.k').textContent= used? modes.find(x=>x.k===used[0]).ico : '·'; b.disabled=val._done; });
     val.disabled=Object.keys(assign).length<5||val._done;
   }
@@ -827,7 +827,7 @@ function scene2(){
    ========================================================= */
 function scene3(){
   const {body}=openStep(3,{img:'negatif', caption:'Chambre froide négative',
-    title:'Idées reçues en chambre froide', brief:"<b>Glisse chaque carte</b> : à droite si c'est vrai, à gauche si c'est faux (ou utilise les boutons). 2 points par carte."});
+    title:'Idées reçues en chambre froide', brief:"<b>Glissez chaque carte</b> : à droite si c'est vrai, à gauche si c'est faux (ou utilisez les boutons). 2 points par carte."});
   swipeDeck(body,[
     {t:'La congélation détruit tous les microbes.',v:false,e:"Le froid négatif <b>bloque</b> la plupart des microbes <b>sans tous les détruire</b> : certains survivent."},
     {t:'Un produit sous vide peut nécessiter un stockage au froid.',v:true,e:"Le sous vide <b>ne stérilise pas</b> et ne remplace pas le froid : respecter le froid et la date indiqués."},
@@ -841,7 +841,7 @@ function scene3(){
    ========================================================= */
 function scene4(){
   const {layer, body}=openStep(4,{img:'reception', caption:'📦 Tri express',
-    title:'Chaque produit à sa place', brief:"Les produits arrivent un par un : <b>envoie chacun dans la bonne zone</b>. 8 produits, 1,5 point chacun."});
+    title:'Chaque produit à sa place', brief:"Les produits arrivent un par un : <b>envoyez chacun dans la bonne zone</b>. 8 produits, 1,5 point chacun."});
   const Z={sec:{t:'Réserve sèche',i:'🗄️'},pos:{t:'Froid positif',i:'❄️'},neg:{t:'Froid négatif',i:'🧊'}};
   const items=shuffle([
     {t:'Riz sec',i:'🍚',z:'sec',e:"produit déshydraté → réserve sèche"},
@@ -885,14 +885,14 @@ function scene4(){
    ========================================================= */
 function scene5(){
   const {layer, body}=openStep(5,{img:'seche', caption:'Réserve sèche',
-    title:'Les règles de la réserve sèche', brief:"<b>Touche les 3 repères</b> de la réserve et réponds à chaque question."});
+    title:'Les règles de la réserve sèche', brief:"<b>Touchez les 3 repères</b> de la réserve et répondez à chaque question."});
   spotsQuiz(layer, body, [
     {x:28,y:6,tag:'Aération',pts:3,kicker:'Repère 1 · aération',
      q:"Pourquoi la réserve sèche doit-elle être ventilée ?",
      opts:[{t:"Pour que le local reste sec et éviter l'humidité",ok:true},{t:"Pour la refroidir autant qu'une chambre froide"},{t:"Pour évacuer les odeurs des produits d'entretien rangés ici"}],
      expl:"La réserve sèche est un local <b>propre, sec et ventilé</b>. Les produits d'entretien se stockent <b>à part</b>."},
     {x:13,y:88,tag:'Bas des étagères',pts:3,kicker:'Repère 2 · rangement',
-     q:"Les sacs de farine arrivent. Où les poses-tu ?",
+     q:"Les sacs de farine arrivent. Où les posez-vous ?",
      opts:[{t:'Sur une étagère, hors du sol',ok:true},{t:'Au sol contre le mur, c\'est plus stable'},{t:'Au sol, dans leur carton de livraison'}],
      expl:"Dans la réserve sèche, les produits sont <b>sur étagères, hors du sol</b>."},
     {x:80,y:36,tag:'Fiche de contrôle',pts:2,kicker:'Repère 3 · conditions',
@@ -907,7 +907,7 @@ function scene5(){
    ========================================================= */
 function scene6(){
   const {layer, body}=openStep(6,{img:'positif', caption:'Chambre froide positive',
-    title:'Le bon froid pour chaque produit', brief:"Règle chaque thermomètre sur la <b>température limite</b>. 4 points par réglage."});
+    title:'Le bon froid pour chaque produit', brief:"Réglez chaque thermomètre sur la <b>température limite</b>. 4 points par réglage."});
   const fr=el('div','frise',`<div id="f0">🧊 Surgelés<b>?</b></div><div id="f1">🥩 Viande hachée fraîche<b>?</b></div><div id="f2">🍲 Préparations à l'avance<b>?</b></div>`);
   layer.appendChild(fr);
   const setF=(i,t)=>{ const f=$('#f'+i); f.classList.add('set'); f.querySelector('b').textContent=t; };
@@ -925,19 +925,19 @@ function scene6(){
    ========================================================= */
 function scene7(){
   const {layer, body}=openStep(7,{img:'fefo', caption:'Réserve froide · yaourts',
-    title:'Qui passe devant ?', brief:"Deux lots de yaourts. Celui du <b>12 décembre</b> est arrivé hier, celui du <b>9 décembre</b> arrive ce matin. <b>Touche sur la photo le lot à placer devant.</b>"});
+    title:'Qui passe devant ?', brief:"Deux lots de yaourts. Celui du <b>12 décembre</b> est arrivé hier, celui du <b>9 décembre</b> arrive ce matin. <b>Touchez sur la photo le lot à placer devant.</b>"});
   const zs=[{k:'9',r:[20,30,54,86],l:'Lot du 9 déc.'},{k:'12',r:[55,28,82,64],l:'Lot du 12 déc.'}];
   const st=$('#stage'); st.classList.add('hunt');
-  const fb=el('div','fb'); const help=el('div','fb on info','👆 Touche un des deux lots sur la photo.'); body.append(help,fb);
+  const fb=el('div','fb'); const help=el('div','fb on info','👆 Touchez un des deux lots sur la photo.'); body.append(help,fb);
   st.onclick=e=>{
     const r=st.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width*100, y=(e.clientY-r.top)/r.height*100;
-    const z=zs.find(z=>x>=z.r[0]&&x<=z.r[2]&&y>=z.r[1]&&y<=z.r[3]); if(!z){ toast('Touche un des deux lots de yaourts'); return; }
+    const z=zs.find(z=>x>=z.r[0]&&x<=z.r[2]&&y>=z.r[1]&&y<=z.r[3]); if(!z){ toast('Touchez un des deux lots de yaourts'); return; }
     st.onclick=null; st.classList.remove('hunt'); help.remove();
     const ok=z.k==='9'; hit(ok); if(ok) award(7,6);
     zs.forEach(q=>{ const [x1,y1,x2,y2]=q.r; const d=el('div','found'+(q.k==='9'?'':' missed'),`<span>${q.k==='9'?'DEVANT · ':'DERRIÈRE · '}${q.l}</span>`); Object.assign(d.style,{left:x1+'%',top:y1+'%',width:(x2-x1)+'%',height:(y2-y1)+'%'}); layer.appendChild(d); });
     feedback(fb, ok?'good':'bad', (ok?'<b>Exact (6/6).</b> ':'<b>Non.</b> ')+"Principe <b>FEFO</b> (premier expiré, premier sorti) : le lot du <b>9</b> passe devant celui du 12, <b>même s'il est arrivé plus tard</b>.");
     const w=el('div'); body.appendChild(w);
-    mcq(w,{kicker:'Les dates · 4 pts', q:"Un paquet de biscuits porte une <b>DDM</b> dépassée d'une semaine. Que fais-tu ?",
+    mcq(w,{kicker:'Les dates · 4 pts', q:"Un paquet de biscuits porte une <b>DDM</b> dépassée d'une semaine. Que faites-vous ?",
       opts:[{t:"Je vérifie l'emballage, la conservation et la procédure avant toute utilisation",ok:true},
             {t:"Je le jette immédiatement, comme pour une DLC dépassée"},
             {t:"Je l'utilise sans rien vérifier : une DDM n'a aucune importance"}],
@@ -951,8 +951,8 @@ function scene7(){
    8. ANOMALIES À RÉCEPTION (10 pts)
    ========================================================= */
 function scene8(){
-  const {layer, body}=openStep(8,{img:'anomalies', caption:'🔍 Touche directement la photo',
-    title:'Deux produits posent problème', brief:"Dans la livraison, deux produits ont un défaut. <b>Touche chacun sur la photo</b> pour l'identifier (2 pts chacun)."});
+  const {layer, body}=openStep(8,{img:'anomalies', caption:'🔍 Touchez directement la photo',
+    title:'Deux produits posent problème', brief:"Dans la livraison, deux produits ont un défaut. <b>Touchez chacun sur la photo</b> pour l'identifier (2 pts chacun)."});
   const Z=[{k:'can',r:[19,17,44,73],l:'Conserve bombée et cabossée',m:"Boîte déformée : risque que le contenu ne soit plus sûr."},
            {k:'bag',r:[44,28,90,86],l:'Surgelés en partie décongelés',m:"Eau et givre fondu : la chaîne du froid a été rompue."}];
   const st=$('#stage'); st.classList.add('hunt'); const found=new Set(); let miss=0;
@@ -967,7 +967,7 @@ function scene8(){
     if(found.size===2){ st.onclick=null; st.classList.remove('hunt'); actions(); }
   };
   function actions(){
-    const w=el('div','q',`<div class="q-kicker">Que fais-tu ? · 6 pts</div><p class="q-text">Coche <b>toutes</b> les bonnes actions pour ces deux produits.</p>`); body.appendChild(w);
+    const w=el('div','q',`<div class="q-kicker">Que faites-vous ? · 6 pts</div><p class="q-text">Cochez <b>toutes</b> les bonnes actions pour ces deux produits.</p>`); body.appendChild(w);
     checklist(w,{n:8, per:1, bonus:2, label:'Valider mes actions',
       acts:[
         {t:'Isoler les deux produits',ok:true},
@@ -987,8 +987,8 @@ function scene8(){
    9. CHASSE AUX 5 ERREURS (10 pts)
    ========================================================= */
 function scene9(){
-  const {layer, body}=openStep(9,{img:'erreurs', caption:'🔍 Touche directement la photo',
-    title:'Chasse aux 5 erreurs', brief:"Cette réserve comporte <b>5 erreurs</b> de stockage. <b>Touche-les sur la photo.</b> 2 pts par erreur trouvée. 3 clics ratés tolérés, ensuite −1 pt par clic raté."});
+  const {layer, body}=openStep(9,{img:'erreurs', caption:'🔍 Touchez directement la photo',
+    title:'Chasse aux 5 erreurs', brief:"Cette réserve comporte <b>5 erreurs</b> de stockage. <b>Touchez-les sur la photo.</b> 2 pts par erreur trouvée. 3 clics ratés tolérés, ensuite −1 pt par clic raté."});
   const Z=[
     {k:'sol',r:[21,45,39,82],l:'Cartons posés au sol',m:"Les produits se rangent sur étagères, hors du sol (ici en plus mouillé)."},
     {k:'ent',r:[32,33,40,46],l:"Produit d'entretien avec les denrées",m:"Les produits d'entretien se stockent à part."},
@@ -1037,7 +1037,7 @@ function scene9(){
    ========================================================= */
 function scene10(){
   const {body}=openStep(10,{img:'conforme', caption:'8 h 00 · tout est rangé',
-    title:'Moins de pertes, sans risque', brief:"Coche <b>tous les gestes</b> qui limitent le gaspillage <b>sans compromettre la sécurité</b>. Attention aux pièges."});
+    title:'Moins de pertes, sans risque', brief:"Cochez <b>tous les gestes</b> qui limitent le gaspillage <b>sans compromettre la sécurité</b>. Attention aux pièges."});
   checklist(body,{n:10, per:2, bonus:2, label:'Valider mes gestes',
     acts:[
       {t:'Faire tourner les stocks en FEFO',ok:true},
@@ -1095,7 +1095,7 @@ function summary(){
   $('#again').onclick=restart;
   $('#end').onclick=()=>{
     try{ window.parent.postMessage({type:'serious-game-complete',game:'cshcr-conservation-aliments',score,passed},'*'); }catch(e){}
-    toast(passed?'Bravo ! Tu peux passer à la suite du module.':'Relis les points à revoir, puis retente ta chance.');
+    toast(passed?'Bravo ! Vous pouvez passer à la suite du module.':'Relisez les points à revoir, puis retentez votre chance.');
   };
 }
 

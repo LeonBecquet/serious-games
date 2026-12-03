@@ -336,7 +336,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .spot.done + .spot-tag{background:#2e9d5a;color:#fff}
 .stage.act,.stage.hunt{box-shadow:0 0 0 4px #ffb347,0 20px 50px rgba(0,0,0,.45);animation:stageglow 1.6s infinite}
 @keyframes stageglow{50%{box-shadow:0 0 0 8px rgba(255,179,71,.45),0 20px 50px rgba(0,0,0,.45)}}
-.stage.act::after,.stage.hunt::after{content:"👆 Touche la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
+.stage.act::after,.stage.hunt::after{content:"👆 Touchez la photo";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#ffb347;color:#1b1206;font-weight:800;font-size:15px;padding:8px 16px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none;z-index:4;animation:bob 1.4s infinite;white-space:nowrap}
 @keyframes bob{50%{transform:translate(-50%,-5px)}}
 .hintz{position:absolute;border:4px dashed #ffb347;border-radius:14px;background:rgba(255,179,71,.18);animation:ring2 .8s infinite;pointer-events:none;z-index:3}
 .toast{font-size:16px;padding:12px 20px}
@@ -555,7 +555,7 @@ function openStep(n, {img, caption, title, brief}){
   $('#stage').classList.remove('hunt','act'); $('#stage').onclick=null;
   const layer=$('#layer'); layer.innerHTML = caption?`<div class="caption">${caption}</div>`:'';
   $('#info-title').innerHTML=title; $('#info-brief').innerHTML=brief; $('#info-badge').textContent=String(n).padStart(2,'0')+'/10';
-  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Ta mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
+  const sc=$('#tk-scroll'); sc.innerHTML=`<div class="mission"><span class="mi">🎯</span><div><b>Votre mission :</b> ${brief}</div></div>`; sc.scrollTop=0;
   const f=$('#tk-foot'); f.innerHTML=''; f.classList.remove('on');
   document.querySelectorAll('.stamp').forEach(x=>x.remove());
   fit();
@@ -568,7 +568,7 @@ function next(label, fn, n){
   $('#stage').classList.remove('hunt','act');
   const b=el('button','btn hot go','👉 '+label+' →'); b.onclick=fn; f.appendChild(b); f.classList.add('on');
   setTimeout(()=>{ if(window.innerWidth<=900) f.scrollIntoView({behavior:'smooth',block:'center'}); },600);
-  setTimeout(()=>{ if(b.isConnected) toast('👉 Clique sur le bouton orange pour continuer'); },5000);
+  setTimeout(()=>{ if(b.isConnected) toast('👉 Cliquez sur le bouton orange pour continuer'); },5000);
 }
 
 function feedback(box, kind, html){ box.className='fb on '+kind; box.innerHTML=`<span class="fb-ic">${kind==='good'?'✅':kind==='bad'?'❌':'💡'}</span><div>${html}</div>`; }
@@ -628,10 +628,10 @@ function intro(){
       <div>
         <div class="kicker"><span>CAP CUISINE</span><span>SERIOUS GAME</span><span>≈ 15 MIN</span></div>
         <h1>11 h 50.<br>Le self ouvre<br>dans <em>10 minutes.</em></h1>
-        <p class="lead">La salade de lentilles attend au froid, le gratin dauphinois sort du four, les premiers convives arrivent. C'est toi qui prépares le service.</p>
+        <p class="lead">La salade de lentilles attend au froid, le gratin dauphinois sort du four, les premiers convives arrivent. C'est vous qui préparez le service.</p>
         <div class="rules">
           <div><i>🎫</i><span><b>10 tickets</b> à traiter, comme en cuisine : chacun rapporte des points.</span></div>
-          <div><i>🎯</i><span>Une seule tentative par question. Lis bien avant de répondre.</span></div>
+          <div><i>🎯</i><span>Une seule tentative par question. Lisez bien avant de répondre.</span></div>
           <div><i>✅</i><span>Service validé à partir de <b>70 / 100</b>.</span></div>
         </div>
         <button class="btn hot" id="go">Prendre le service →</button>
@@ -650,7 +650,7 @@ function intro(){
    ========================================================= */
 function scene1(){
   const {layer, body}=openStep(1,{img:'self', caption:'Ligne de self · 11 h 50',
-    title:'Inspection de la ligne', brief:"Avant d'ouvrir, tu fais le tour des appareils. <b>Touche les 3 repères sur la photo</b> et réponds à la question de chaque poste."});
+    title:'Inspection de la ligne', brief:"Avant d'ouvrir, vous faites le tour des appareils. <b>Touchez les 3 repères sur la photo</b> et répondez à la question de chaque poste."});
   const zones=[
     {k:'h', x:69, y:13, tag:'Horloge', pts:3, kicker:'Repère 1 · mise en service',
      q:"Il est 11 h 50, le self ouvre à 12 h 00. Quand les appareils de distribution doivent-ils être en marche ?",
@@ -659,7 +659,7 @@ function scene1(){
            {t:"Au moment où l'on pose le premier bac de préparation dessus"}],
      expl:"On met les appareils en service <b>à l'avance</b> pour contrôler leur propreté et leur fonctionnement avant l'ouverture."},
     {k:'c', x:44, y:62, tag:'Comptoir chaud', pts:3, kicker:'Repère 2 · bain-marie',
-     q:"Tu vas poser le gratin au bain-marie. Que contrôles-tu sur l'appareil d'abord ?",
+     q:"Vous allez poser le gratin au bain-marie. Que contrôlez-vous sur l'appareil d'abord ?",
      opts:[{t:"Qu'il est préchauffé, propre et que le niveau d'eau respecte la notice",ok:true},
            {t:"Qu'il est branché : la température se règle ensuite toute seule"},
            {t:"Qu'il est rempli d'eau froide au ras du bord pour limiter l'évaporation"}],
@@ -673,7 +673,7 @@ function scene1(){
   ];
   let done=0;
   const qzone=el('div'); body.appendChild(qzone);
-  const help=el('div','fb on info','👆 Touche un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
+  const help=el('div','fb on info','👆 Touchez un repère numéroté sur la photo pour commencer.'); qzone.appendChild(help);
   zones.forEach((z,i)=>{
     const s=el('button','spot',String(i+1)); s.style.left=z.x+'%'; s.style.top=z.y+'%'; s.setAttribute('aria-label',z.tag);
     const tag=el('div','spot-tag',z.tag); tag.style.left=z.x+'%'; tag.style.top=z.y+'%';
@@ -695,7 +695,7 @@ function scene1(){
    ========================================================= */
 function scene2(){
   const {body}=openStep(2,{img:'salade', caption:'Mise en place du buffet',
-    title:'Chaque plat à sa place', brief:"<b>Touche un plat</b>, puis <b>l'appareil</b> sur lequel tu le présentes. Quand les 3 plats sont placés, valide."});
+    title:'Chaque plat à sa place', brief:"<b>Touchez un plat</b>, puis <b>l'appareil</b> sur lequel vous le présentez. Quand les 3 plats sont placés, validez."});
   const dishes=[
     {k:'sal', ico:'🥗', t:'Salade de lentilles (en bac)', good:'sb', pts:4, why:"Température maîtrisée, <b>pare-haleine</b> et <b>un ustensile par préparation</b>."},
     {k:'gra', ico:'🔥', t:'Gratin dauphinois (déjà chaud)', good:'bm', pts:3, why:"Appareil <b>préchauffé</b>, il maintient au chaud un plat déjà à température de service."},
@@ -711,14 +711,14 @@ function scene2(){
     list.innerHTML='';
     dishes.forEach(d=>{
       const b=el('button','dish'+(pick===d.k?' pick':''),`<span class="ico">${d.ico}</span><span>${d.t}</span><span class="as">${assign[d.k]?name(assign[d.k]):'—'}</span>`);
-      b.onclick=()=>{ if(val._done) return; pick=d.k; hint.textContent='Plat sélectionné : '+d.t+' → choisis un appareil'; draw(); };
+      b.onclick=()=>{ if(val._done) return; pick=d.k; hint.textContent='Plat sélectionné : '+d.t+' → choisissez un appareil'; draw(); };
       b.dataset.k=d.k; list.appendChild(b);
     });
     eqBox.querySelectorAll('.eq').forEach(e=>e.disabled=!pick||val._done);
     val.disabled = Object.keys(assign).length<3 || val._done;
   }
-  equip.forEach(e=>{ const b=el('button','eq',`<span class="ei">${e.i}</span>${e.t}`); b.onclick=()=>{ if(!pick) return; assign[pick]=e.k; const i=dishes.findIndex(d=>d.k===pick); const nxt=dishes.find(d=>!assign[d.k]); pick=nxt?nxt.k:null; hint.textContent=pick?'Plat sélectionné : '+dishes.find(d=>d.k===pick).t:'Les 3 plats sont placés : tu peux valider (ou modifier en touchant un plat).'; draw(); }; eqBox.appendChild(b); });
-  pick='sal'; hint.textContent='Plat sélectionné : '+dishes[0].t+' → choisis un appareil'; draw();
+  equip.forEach(e=>{ const b=el('button','eq',`<span class="ei">${e.i}</span>${e.t}`); b.onclick=()=>{ if(!pick) return; assign[pick]=e.k; const i=dishes.findIndex(d=>d.k===pick); const nxt=dishes.find(d=>!assign[d.k]); pick=nxt?nxt.k:null; hint.textContent=pick?'Plat sélectionné : '+dishes.find(d=>d.k===pick).t:'Les 3 plats sont placés : vous pouvez valider (ou modifier en touchant un plat).'; draw(); }; eqBox.appendChild(b); });
+  pick='sal'; hint.textContent='Plat sélectionné : '+dishes[0].t+' → choisissez un appareil'; draw();
   val.onclick=()=>{
     val._done=true; let html='';
     dishes.forEach(d=>{
@@ -737,14 +737,14 @@ function scene2(){
    ========================================================= */
 function scene3(){
   const {layer, body}=openStep(3,{img:'gratin', caption:'Liaison chaude · le gratin sort du four',
-    title:'Les repères des liaisons', brief:"Règle le thermomètre, puis complète les deux règles de temps. <b>4 points</b> par règle."});
+    title:'Les repères des liaisons', brief:"Réglez le thermomètre, puis complétez les deux règles de temps. <b>4 points</b> par règle."});
   const fr=el('div','frise',`<div id="f0">🔥 Maintien chaud<b>≥ ?</b></div><div id="f1">❄️ Refroidissement +63 → +10 °C<b>?</b></div><div id="f2">♨️ Remise en T° +10 → +63 °C<b>?</b></div>`);
   layer.appendChild(fr);
   let done=0;
   const step=()=>{ if(++done===3) next('Passer à la salade',scene4,3); };
   const setF=(i,t)=>{ const f=$('#f'+i); f.classList.add('set'); f.querySelector('b').textContent=t; };
   // 1. thermomètre
-  const w=el('div','q',`<div class="q-kicker">Liaison chaude · thermomètre</div><p class="q-text">Glisse le curseur sur la <b>température minimale</b> de maintien du gratin jusqu'au service.</p>`);
+  const w=el('div','q',`<div class="q-kicker">Liaison chaude · thermomètre</div><p class="q-text">Glissez le curseur sur la <b>température minimale</b> de maintien du gratin jusqu'au service.</p>`);
   let v=50;
   const th=el('div','thermo',`<div class="tube"></div><input type="range" min="40" max="80" step="1" value="50" aria-label="Température"><div class="scale"><span>+40</span><span>+50</span><span>+60</span><span>+70</span><span>+80 °C</span></div>`);
   const tv=el('div','tval'); const mi=el('button','','−1'), lc=el('div','lcd','+50 °C'), pl=el('button','','+1'); tv.append(mi,lc,pl);
@@ -781,13 +781,13 @@ function scene3(){
    ========================================================= */
 function scene4(){
   const {layer, body}=openStep(4,{img:'salade', caption:'Service froid · salade de lentilles',
-    title:"Jusqu'à quelle heure servir ?", brief:"Lis la fiche de suivi posée sur le bac, puis fais le calcul."});
+    title:"Jusqu'à quelle heure servir ?", brief:"Lisez la fiche de suivi posée sur le bac, puis faites le calcul."});
   layer.appendChild(el('div','slip keep',`<div class="t">FICHE DE SUIVI · BAC SALADE</div>Sortie enceinte (+3 °C) : <b>11 h 20</b><br>T° à 12 h 00 : <b>+8 °C</b><br>Suivi : resté à <b>+10 °C max</b>`));
   mcq(body,{kicker:'Question 1 · 6 pts', q:"À l'ouverture du self à 12 h 00, combien de temps s'est écoulé depuis la sortie du froid ?",
     opts:[{t:'20 minutes'},{t:'40 minutes',ok:true},{t:'1 heure'},{t:'1 h 20'}],
     expl:"De 11 h 20 à 12 h 00, il s'est écoulé <b>40 minutes</b>.", pts:6, n:4, onDone:q2});
   function q2(){
-    const w=el('div','q',`<div class="q-kicker">Question 2 · 6 pts</div><p class="q-text">La salade reste à +10 °C maximum. Règle l'heure limite de service.</p>`);
+    const w=el('div','q',`<div class="q-kicker">Question 2 · 6 pts</div><p class="q-text">La salade reste à +10 °C maximum. Réglez l'heure limite de service.</p>`);
     let m=12*60; const lcd=el('div','lcd','12:00');
     const minus=el('button','','−10'), plus=el('button','','+10');
     const tp=el('div','tpick'); tp.append(minus,lcd,plus);
@@ -813,7 +813,7 @@ function scene4(){
    ========================================================= */
 function scene5(){
   const {layer, body}=openStep(5,{img:'sonde', caption:'Bain-marie · gratin dauphinois',
-    title:'Le contrôle à la sonde', brief:"Le gratin est au bain-marie. Avant de servir, tu contrôles sa température <b>toi-même, avec les outils</b>."});
+    title:'Le contrôle à la sonde', brief:"Le gratin est au bain-marie. Avant de servir, vous contrôlez sa température <b>vous-même, avec les outils</b>."});
   const lcd=el('div','probe-lcd',`<div class="lbl">SONDE · À CŒUR</div><div class="val" id="pv">--,- °C</div>`);
   mcq(body,{kicker:'Partie 1 · 6 pts', q:"L'afficheur du bain-marie indique +68 °C. Est-ce suffisant pour valider le gratin ?",
     opts:[{t:"Non : l'afficheur donne la température de l'appareil, pas celle du plat",ok:true},
@@ -822,7 +822,7 @@ function scene5(){
     expl:"L'affichage indique la température de <b>l'équipement</b>. On mesure <b>dans la préparation</b> avec une sonde.", pts:6, n:5, onDone:part2});
   function part2(){
     layer.appendChild(lcd);
-    const w=el('div','q',`<div class="q-kicker">Partie 2 · 6 pts · à toi de jouer</div>`);
+    const w=el('div','q',`<div class="q-kicker">Partie 2 · 6 pts · à vous de jouer</div>`);
     const plan=el('div','plan',[1,2,3,4].map(i=>`<div id="pl${i}"><b>${i}</b>?</div>`).join(''));
     const instr=el('div','instr');
     const tools=el('div','tools');
@@ -838,16 +838,16 @@ function scene5(){
     const glow=k=>{ tools.querySelectorAll('.tool').forEach(x=>x.classList.toggle('glow',x.dataset.k===k)); };
     const wrong=(b,msg,hintK)=>{ errs++; phaseErr++; hit(false); if(b){b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');} say('✋ '+msg,true); if(phaseErr>=2 && hintK) glow(hintK); };
     const spark=e=>{ const s=el('div','sparkle',e); layer.appendChild(s); setTimeout(()=>s.remove(),1000); };
-    say("Avant de mesurer : <b>quel outil prends-tu en premier ?</b>");
+    say("Avant de mesurer : <b>quel outil prenez-vous en premier ?</b>");
     const st=$('#stage');
     function use(k,b){
       if(phase==='dis'){
         if(k==='lin'){ hit(true); spark('✨'); mark('Désinfecter'); glow(null); phase='probe'; phaseErr=0; startProbe(); }
         else if(k==='son') wrong(b,"La sonde doit être <b>propre et désinfectée</b> avant de toucher le plat.",'lin');
-        else wrong(b,"Rien à noter : tu n'as encore rien mesuré.",'lin');
+        else wrong(b,"Rien à noter : vous n'avez encore rien mesuré.",'lin');
       } else if(phase==='probe'){
         if(k==='rel') wrong(b,"Rien à noter : la mesure n'est pas encore faite.");
-        else toast(k==='lin'?'Elle est déjà désinfectée : pique le gratin !':'Touche le gratin sur la photo');
+        else toast(k==='lin'?'Elle est déjà désinfectée : piquez le gratin !':'Touchez le gratin sur la photo');
       } else if(phase==='after'){
         if(k==='son'){ toast('La mesure est déjà faite'); return; }
         if(k==='rel' && !noted){ noted=true; hit(true); const l=$('#lg'); l.className='ln w'; l.textContent='Gratin dauphinois — 11 h 55 — +59,0 °C'; mark('Noter'); }
@@ -856,7 +856,7 @@ function scene5(){
       }
     }
     function startProbe(){
-      say("Sonde prête. <b>Touche le gratin sur la photo</b>, à l'endroit où il faut mesurer.");
+      say("Sonde prête. <b>Touchez le gratin sur la photo</b>, à l'endroit où il faut mesurer.");
       st.classList.add('hunt');
       if(window.innerWidth<=900) window.scrollTo({top:0,behavior:'smooth'});
       st.onclick=e=>{
@@ -869,12 +869,12 @@ function scene5(){
         if(inHeart){
           hit(true); st.classList.remove('hunt'); st.onclick=null; layer.querySelectorAll('.target').forEach(t=>t.remove());
           mark('Piquer à cœur'); phase='wait'; say('Mesure en cours… attends que la valeur se stabilise.');
-          let t=21; const pv=$('#pv'); const iv=setInterval(()=>{ t+=1.9; if(t>=59){ t=59; clearInterval(iv); lcd.classList.add('alert'); lcd.querySelector('.lbl').textContent='SONDE · SOUS +63 °C'; phase='after'; phaseErr=0; say("Mesure faite : <b>+59,0 °C</b>. Termine le contrôle : <b>il reste 2 gestes</b>, dans l'ordre que tu veux."); if(window.innerWidth<=900) setTimeout(()=>instr.scrollIntoView({behavior:'smooth',block:'center'}),600); }
+          let t=21; const pv=$('#pv'); const iv=setInterval(()=>{ t+=1.9; if(t>=59){ t=59; clearInterval(iv); lcd.classList.add('alert'); lcd.querySelector('.lbl').textContent='SONDE · SOUS +63 °C'; phase='after'; phaseErr=0; say("Mesure faite : <b>+59,0 °C</b>. Terminez le contrôle : <b>il reste 2 gestes</b>, dans l'ordre que vous voulez."); if(window.innerWidth<=900) setTimeout(()=>instr.scrollIntoView({behavior:'smooth',block:'center'}),600); }
             pv.textContent=t.toFixed(1).replace('.',',')+' °C'; },45);
         } else if(inDish){
           wrong(null,"Trop près du bord ! La température se prend <b>à cœur</b> : au centre du plat, là où il chauffe le moins vite.");
           if(!layer.querySelector('.target')){ const tg=el('div','target'); tg.style.left='45%'; tg.style.top='66%'; layer.appendChild(tg); }
-        } else { toast('Pique dans le gratin'); pin.remove(); }
+        } else { toast('Piquez dans le gratin'); pin.remove(); }
       };
     }
     function end(){
@@ -892,7 +892,7 @@ function scene5(){
    ========================================================= */
 function scene6(){
   const {body}=openStep(6,{img:'ecart', caption:'Écart : gratin à +59,0 °C',
-    title:'Le gratin est à +59 °C', brief:"Les convives arrivent. <b>Coche toutes les actions</b> à faire maintenant, puis valide. Attention : les mauvaises actions font perdre le bonus."});
+    title:'Le gratin est à +59 °C', brief:"Les convives arrivent. <b>Cochez toutes les actions</b> à faire maintenant, puis validez. Attention : les mauvaises actions font perdre le bonus."});
   const acts=[
     {t:'Suspendre la distribution de ce bac',ok:true},
     {t:'Isoler le bac',ok:true},
@@ -925,18 +925,18 @@ function scene6(){
    ========================================================= */
 function scene7(){
   const {layer, body}=openStep(7,{img:'passe', caption:'Le passe · dernier contrôle',
-    title:'Le passe et la traçabilité', brief:"<b>Touche les 3 repères</b> du passe. Chacun cache une vérification."});
+    title:'Le passe et la traçabilité', brief:"<b>Touchez les 3 repères</b> du passe. Chacun cache une vérification."});
   const qzone=el('div'); body.appendChild(qzone);
-  const help=el('div','fb on info','👆 Touche un repère numéroté sur la photo.'); qzone.appendChild(help);
+  const help=el('div','fb on info','👆 Touchez un repère numéroté sur la photo.'); qzone.appendChild(help);
   let done=0;
   const finish=()=>{ if(++done===3) next('Organiser le parcours',scene8,7); };
   const zones=[
-    {x:26,y:40,tag:'Assiettes sous lampes',run:()=>mcq(qzone,{kicker:'Repère 1 · 4 pts',q:"Une assiette attend sous les lampes. Que vérifies-tu avant de l'envoyer ?",
+    {x:26,y:40,tag:'Assiettes sous lampes',run:()=>mcq(qzone,{kicker:'Repère 1 · 4 pts',q:"Une assiette attend sous les lampes. Que vérifiez-vous avant de l'envoyer ?",
       opts:[{t:"Le plat, la portion, la présentation et, selon les consignes, temps et T°",ok:true},
             {t:"La présentation seulement : le reste a été vérifié en production"},
             {t:"La portion seulement : la température se contrôle une fois en salle"}],
       expl:"Au passe : <b>plat, portion, présentation</b> et, selon les consignes, <b>temps et température</b>. On limite aussi l'attente au passe.",pts:4,n:7,onDone:finish})},
-    {x:88,y:76,tag:'Retour plateaux',run:()=>mcq(qzone,{kicker:'Repère 2 · 4 pts',q:"Des plateaux sales reviennent juste à côté des assiettes prêtes. Que fais-tu ?",
+    {x:88,y:76,tag:'Retour plateaux',run:()=>mcq(qzone,{kicker:'Repère 2 · 4 pts',q:"Des plateaux sales reviennent juste à côté des assiettes prêtes. Que faites-vous ?",
       opts:[{t:"Je sépare le retour de vaisselle sale des plats prêts à servir",ok:true},
             {t:"Je les empile sur le bord du passe le temps du coup de feu"},
             {t:"Je les rince à côté des assiettes pour libérer de la place"}],
@@ -951,7 +951,7 @@ function scene7(){
     layer.append(s,tag); $('#stage').classList.add('act');
   });
   function label(){
-    const w=el('div','q',`<div class="q-kicker">Repère 3 · étiquette · 4 pts</div><p class="q-text">Voici l'étiquette du bac de salade. <b>Lis-la, puis réponds aux 2 questions.</b></p>`);
+    const w=el('div','q',`<div class="q-kicker">Repère 3 · étiquette · 4 pts</div><p class="q-text">Voici l'étiquette du bac de salade. <b>Lisez-la, puis répondez aux 2 questions.</b></p>`);
     const lab=el('div','label',`<div class="top">🏷️ ÉTIQUETTE DU BAC</div>`);
     [['prep','Plat','Salade de lentilles à la moutarde'],['fab','Fabriqué le','24/11 à 9 h 15'],['lot','N° de lot','SL-2411-A'],['cons','Conserver','Entre 0 et +3 °C'],['dlc','À utiliser avant','24/11 à 14 h'],['all','Allergène','Moutarde']]
       .forEach(f=>{ const r=el('div','lf',`<span>${f[1]}</span><b>${f[2]}</b>`); r.dataset.k=f[0]; lab.appendChild(r); });
@@ -976,7 +976,7 @@ function scene7(){
    ========================================================= */
 function scene8(){
   const {layer, body}=openStep(8,{img:'buffetOk', caption:'Self linéaire',
-    title:'Le parcours du convive', brief:"Construis la ligne de self : <b>touche les postes dans l'ordre</b> où le convive avance (touche une case pour la vider)."});
+    title:'Le parcours du convive', brief:"Construisez la ligne de self : <b>touchez les postes dans l'ordre</b> où le convive avance (touchez une case pour la vider)."});
   const good=['Plateaux, couverts, assiettes','Entrées froides','Plats chauds et garnitures','Fromages et desserts','Boissons et sortie'];
   const ICO={'Plateaux, couverts, assiettes':'🍽️','Entrées froides':'🥗','Plats chauds et garnitures':'🍲','Fromages et desserts':'🍰','Boissons et sortie':'🥤'};
   const line=el('div','sline'); layer.appendChild(line);
@@ -1019,8 +1019,8 @@ function scene8(){
    9. CHASSE AUX 5 ERREURS (10 pts)
    ========================================================= */
 function scene9(){
-  const {layer, body}=openStep(9,{img:'buffetKo', caption:'🔍 Touche directement la photo',
-    title:'Chasse aux 5 erreurs', brief:"Ce buffet comporte <b>5 erreurs</b> d'hygiène ou de température. <b>Touche-les sur la photo.</b> 2 pts par erreur trouvée. 3 clics ratés tolérés, ensuite −1 pt par clic raté."});
+  const {layer, body}=openStep(9,{img:'buffetKo', caption:'🔍 Touchez directement la photo',
+    title:'Chasse aux 5 erreurs', brief:"Ce buffet comporte <b>5 erreurs</b> d'hygiène ou de température. <b>Touchez-les sur la photo.</b> 2 pts par erreur trouvée. 3 clics ratés tolérés, ensuite −1 pt par clic raté."});
   const Z=[
     {k:'couv',r:[3,72,19,97],l:'Couverts souillés',m:"Papiers sales et ustensiles souillés dans le bac à couverts : contamination directe."},
     {k:'froid',r:[0,37,15,57],l:'Salades hors du froid',m:"Bacs de salade surchargés posés hors du comptoir réfrigéré : rupture de la chaîne du froid."},
@@ -1069,7 +1069,7 @@ function scene9(){
    ========================================================= */
 function scene10(){
   const {body}=openStep(10,{img:'buffetOk', caption:'12 h 05 · le rush',
-    title:'Réassort et anti-gaspillage', brief:"12 h 05, la file s'allonge. <b>Glisse chaque carte</b> : à droite si c'est vrai, à gauche si c'est faux (ou utilise les boutons). 2 points par carte."});
+    title:'Réassort et anti-gaspillage', brief:"12 h 05, la file s'allonge. <b>Glissez chaque carte</b> : à droite si c'est vrai, à gauche si c'est faux (ou utilisez les boutons). 2 points par carte."});
   const items=[
     {t:"Le bac de salade est presque vide : je verse le nouveau lot par-dessus.",v:false,e:"On <b>remplace le bac</b> au lieu de mélanger deux lots : hygiène et traçabilité."},
     {t:"Je présente de petits bacs et je réassortis selon l'affluence, par le côté service.",v:true,e:"Petits bacs + réassort <b>par le côté service</b> : moins de gaspillage, passage dégagé pour les convives."},
@@ -1141,7 +1141,7 @@ function summary(){
   $('#again').onclick=restart;
   $('#end').onclick=()=>{
     try{ window.parent.postMessage({type:'serious-game-complete',game:'self-cap-cuisine',score,passed},'*'); }catch(e){}
-    toast(passed?'Bravo ! Tu peux passer à la suite du module.':'Relis les points à revoir, puis retente ta chance.');
+    toast(passed?'Bravo ! Vous pouvez passer à la suite du module.':'Relisez les points à revoir, puis retentez votre chance.');
   };
 }
 
